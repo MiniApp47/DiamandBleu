@@ -68,6 +68,52 @@ Tous les détails de mon produit.`,
 
       products: [
         {
+          id: "BRUCE BANNER 🟢",
+          flag: "🇺🇸",
+          name: "BRUCE BANNER 🟢",
+          farm: "🎩 WILLY WONKA THERPS",
+          promoEligible: true,
+          type: "Jaune cremeux 🏷️",
+          sousCategorie: "jaune-cremeux",
+          image: "ProductBB.jpg",
+          images: ["ProductBB1.jpg"],
+          video: "VideoBB.mp4",
+          description:
+            `✨ Édition : New Season 2026
+🧬 Génétique de référence : Lemon Cherry Gelato (LCG).
+🍒 Profil aromatique de la variété : cerise sucrée, notes citronnées, nuances florales et fond légèrement épicé et diesel.
+🍋 Terpènes associés : limonène et caryophyllène.                                                    💎 Disponible chez DIAMANT BLEU 🔵
+🎩 Willy Wonka Therps — New Season 2026`,
+          tarifs: [
+            { weight: "25g", price: 100.0 },
+            { weight: "50g", price: 170.0 },
+            { weight: "100g", price: 320.0 },
+          ],
+        },
+        {
+          id: "CHERRY BOMBERS 🍒",
+          flag: "🇺🇸",
+          name: "CHERRY BOMBERS 🍒",
+          farm: "🎩 WILLY WONKA THERPS",
+          promoEligible: true,
+          type: "Jaune cremeux 🏷️",
+          sousCategorie: "jaune-cremeux",
+          image: "ProductCB.jpg",
+          images: ["ProductCB1.jpg"],
+          video: "VideoCB.mov",
+          description:
+            `✨ Édition : New Season 2026
+🧬 Génétique de référence : Lemon Cherry Gelato (LCG).
+🍒 Profil aromatique de la variété : cerise sucrée, notes citronnées, nuances florales et fond légèrement épicé et diesel.
+🍋 Terpènes associés : limonène et caryophyllène.                                                    💎 Disponible chez DIAMANT BLEU 🔵
+🎩 Willy Wonka Therps — New Season 2026`,
+          tarifs: [
+            { weight: "25g", price: 100.0 },
+            { weight: "50g", price: 170.0 },
+            { weight: "100g", price: 320.0 },
+          ],
+        },
+        {
           id: "🥛🍪 CINNAMON MILK #002 🍪🥛",
           flag: "🇺🇸",
           name: "🥛🍪 CINNAMON MILK #002 🍪🥛",
