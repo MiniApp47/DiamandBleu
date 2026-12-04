@@ -79,8 +79,11 @@ Tous les détails de mon produit.`,
           images: ["ProductSD1.jpg"],
           video: "VideoSD.mov",
           description:
-            `🧬 Static Sift
+            `🔴 DRY TECH × GOLDEN FARMS 🔴
+⛽ Sour Diesel × Jack Herer 🍋
+🧬 Static Sift
 ⚖️ Format : Olive de 10 g
+🧬 Static Sift
 🌱 Génétique :
 Deux génétiques historiques, associées à des notes de diesel, d'agrumes, de pin et d'épices.
 🔬 Caractéristiques du hash :
@@ -105,8 +108,11 @@ Extérieur sec et cassant, cœur crémeux à l'ouverture. Aucune sensation de gr
           images: ["ProductPH1.jpg"],
           video: "VideoPH.mov",
           description:
-            `🧬 Static Sift
+            `🔴 DRY TECH × GOLDEN FARMS 🔴
+🍇 Purple Haze × White Widow 🕸️
+🧬 Static Sift
 ⚖️ Format : Olive de 10 g
+🧬 Static Sift
 🌱 Génétique :
 Une association de génétiques aux nuances aromatiques potentiellement fruitées, florales, boisées et terreuses.
 🔬 Caractéristiques du hash :
