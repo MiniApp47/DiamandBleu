@@ -67,6 +67,58 @@ Tous les détails de mon produit.`,
       image: "CategH.jpg", // Ton image de catégorie Weed
 
       products: [
+         {
+          id: "⛽ Sour Diesel × Jack Herer 🍋",
+          flag: "🇺🇸",
+          name: "⛽ Sour Diesel × Jack Herer 🍋",
+          farm: "🔴 DRY TECH × GOLDEN FARMS 🔴",
+          promoEligible: true,
+          type: "Static ⭐",
+          sousCategorie: "static-sift",
+          image: "ProductSD.jpg",
+          images: ["ProductSD1.jpg"],
+          video: "VideoSD.mov",
+          description:
+            `🧬 Static Sift
+⚖️ Format : Olive de 10 g
+🌱 Génétique :
+Deux génétiques historiques, associées à des notes de diesel, d'agrumes, de pin et d'épices.
+🔬 Caractéristiques du hash :
+Extérieur sec et cassant, cœur crémeux à l'ouverture. Aucune sensation de gras ni mauvaise odeur constatée.
+❄️ Transporté au frais, non avalé selon les informations communiquées.
+❤️ Note personnelle : 16/10 — Curing comme je les aime !`,
+          tarifs: [
+            { weight: "5g", price: 80.0 },
+            { weight: "10g", price: 150.0 },
+            { weight: "50g", price: 480.0 },
+          ],
+        },
+         {
+          id: "🍇 Purple Haze × White Widow 🕸️",
+          flag: "🇺🇸",
+          name: "🍇 Purple Haze × White Widow 🕸️",
+          farm: "🔴 DRY TECH × GOLDEN FARMS 🔴",
+          promoEligible: true,
+          type: "Static ⭐",
+          sousCategorie: "static-sift",
+          image: "ProductPH.jpg",
+          images: ["ProductPH1.jpg"],
+          video: "VideoPH.mov",
+          description:
+            `🧬 Static Sift
+⚖️ Format : Olive de 10 g
+🌱 Génétique :
+Une association de génétiques aux nuances aromatiques potentiellement fruitées, florales, boisées et terreuses.
+🔬 Caractéristiques du hash :
+Une résine compacte qui casse à l'extérieur et révèle une texture crémeuse à cœur. Maturation soignée, sans sensation huileuse constatée.
+❄️ Transporté au frais, non avalé selon les informations communiquées.
+❤️ Note personnelle : 16/10 — Un curing comme je les aime !`,
+          tarifs: [
+            { weight: "5g", price: 80.0 },
+            { weight: "10g", price: 150.0 },
+            { weight: "50g", price: 480.0 },
+          ],
+        },
         {
           id: "BRUCE BANNER 🟢",
           flag: "🇺🇸",
