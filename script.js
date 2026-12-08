@@ -92,8 +92,8 @@ Extérieur sec et cassant, cœur crémeux à l'ouverture. Aucune sensation de gr
 ❤️ Note personnelle : 16/10 — Curing comme je les aime !`,
           tarifs: [
             { weight: "5g", price: 80.0 },
-            { weight: "10g", price: 150.0 },
-            { weight: "50g", price: 480.0 },
+            { weight: "1 olive", price: 130.0 },
+            { weight: "2 olive", price: 250.0 },
           ],
         },
          {
@@ -121,8 +121,8 @@ Une résine compacte qui casse à l'extérieur et révèle une texture crémeuse
 ❤️ Note personnelle : 16/10 — Un curing comme je les aime !`,
           tarifs: [
             { weight: "5g", price: 80.0 },
-            { weight: "10g", price: 150.0 },
-            { weight: "50g", price: 480.0 },
+            { weight: "1 olive", price: 130.0 },
+            { weight: "2 olive", price: 250.0 },
           ],
         },
         {
@@ -293,6 +293,7 @@ Une résine compacte qui casse à l'extérieur et révèle une texture crémeuse
           promoEligible: true,
           type: "Fresh Frozen 🧊",
           sousCategorie: "frozen",
+          bestSellerVariant: "10g", // Exemple réglable manuellement
           image: "ProductSG2.jpg",
           images: ["ProductSG.jpg","ProductSG1.jpg"],
           video: "VideoSG.mov",
@@ -612,6 +613,7 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
       contact_whatsapp: "https://wa.me/33671893855",
       contact_instagram: "",
       contact_signal: "",
+      contact_snapchat: "",
     },
     bretagne: {
       announcement: "DIAMANT BLEU · BRETAGNE",
@@ -624,8 +626,38 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
       contact_whatsapp: "https://wa.me/33671893855",
       contact_instagram: "",
       contact_signal: "",
+      contact_snapchat: "",
     },
   };
+
+
+  /* ==============================================================
+     💎 RÉGLAGES ACCUEIL / NOËL
+     - Pour épingler une nouveauté, ajoute `dernierAjout: true,` dans
+       sa fiche. Les fiches épinglées passent avant les autres.
+     - Sinon, l'ordre du code prévaut : en HAUT = plus récent.
+     - Pour une référence précise, tu peux aussi la saisir ici :
+       `selectionDerniersAjouts: ["Nom exact du produit"],`
+     - Par produit : `bestSellerVariant: "10g",` met le badge sur
+       CETTE variante, pas sur tous les prix.
+     - Les avis validés sont lus depuis notre API HTTPS DuckDNS.
+     =============================================================== */
+  const ACCUEIL = {
+    selectionDerniersAjouts: [], // noms ou ID de produit, max 4 (par région, voir ci-dessous)
+    selectionDerniersAjoutsBretagne: [],
+    nombreDerniersAjouts: 4,
+  };
+  const NOEL = {
+    actif: true, // passer à false après les fêtes
+    titre: "Le coffret des fêtes",
+    sousTitre: "Calendrier · tasse · Clipper",
+    calendrierJours: 30, // 15 journées chocolat + 15 journées produit
+    joursChocolat: 15,
+    image: "", // facultatif : ex. "assets/pack-noel.jpg" si tu ajoutes une photo
+    idProduit: "", // facultatif : ID ou nom d'une fiche produit de ton catalogue
+  };
+
+  document.documentElement.classList.toggle("db-christmas", NOEL.actif);
 
   const REGIONS = {
     idf: { name: "ÎLE-DE-FRANCE", logo: "assets/diamant-idf.jpg" },
@@ -792,8 +824,10 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
         active: true,
         // Date facultative : dateAjout: "2026-11-25" dans la fiche produit.
         dateAjout: String(raw.dateAjout ?? raw.ajouteLe ?? raw.addedAt ?? ""),
-        // Par défaut, les nouvelles fiches sont celles ajoutées en bas du script.
+        // Les premières fiches du code sont considérées comme les plus récentes.
         sourceIndex: products.length,
+        dernierAjout: raw.dernierAjout === true || raw.nouveaute === true,
+        bestSellerVariant: String(raw.bestSellerVariant ?? raw.bestSeller ?? "").trim(),
         stock:
           raw.stock === undefined || raw.stock === null || raw.stock === ""
             ? null
@@ -874,6 +908,7 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
       contact_whatsapp: "https://wa.me/33671893855",
       contact_instagram: "",
       contact_signal: "",
+      contact_snapchat: "",
     },
     categories: [],
     products: [],
@@ -898,6 +933,8 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
     query: "",
     sort: "recent",
     favorites: new Set(),
+    approvedReviews: [],
+    noelOpened: new Set(),
     cart: [],
     galleryIndex: 0,
     activeProduct: null,
@@ -970,7 +1007,8 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
     const fav = state.favorites.has(p.id),
       unavailable =
         p.stock !== null && p.stock !== undefined && Number(p.stock) <= 0;
-    return `<article class="product-card reveal"><div class="product-visual" data-product="${esc(p.id)}" role="button" tabindex="0" aria-label="Voir ${esc(p.name)}">${imgOrPlaceholder(p)}${p.badge ? `<span class="tag">${esc(p.badge)}</span>` : ""}<button class="fav-btn ${fav ? "liked" : ""}" data-like="${esc(p.id)}" aria-label="${fav ? "Retirer des" : "Ajouter aux"} favoris"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></button></div><div class="product-info"><div class="product-topline">${esc(p.subcategory || catById(p.category_id)?.name || "DIAMANT BLEU")}</div><h3>${esc(p.name)}</h3><div class="price">${fmt(fromPrice(p))} <small>à partir de</small></div><button class="btn btn-outline" data-product="${esc(p.id)}" ${unavailable ? "disabled" : ""}>${unavailable ? "Rupture de stock" : "Découvrir la pièce"}　→</button></div></article>`;
+    const best = (p.variants || []).find(v => p.bestSellerVariant && normalizeShopText(v.label) === normalizeShopText(p.bestSellerVariant));
+    return `<article class="product-card reveal"><div class="product-visual" data-product="${esc(p.id)}" role="button" tabindex="0" aria-label="Voir ${esc(p.name)}">${imgOrPlaceholder(p)}${p.badge ? `<span class="tag">${esc(p.badge)}</span>` : ""}<button class="fav-btn ${fav ? "liked" : ""}" data-like="${esc(p.id)}" aria-label="${fav ? "Retirer des" : "Ajouter aux"} favoris"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></button></div><div class="product-info"><div class="product-topline">${esc(p.subcategory || catById(p.category_id)?.name || "DIAMANT BLEU")}</div><h3>${esc(p.name)}</h3><div class="price">${fmt(fromPrice(p))} <small>à partir de</small></div>${best ? `<span class="db-bestseller-hint">★ Best-seller : ${esc(best.label)} · ${fmt(best.price)}</span>` : ""}<button class="btn btn-outline" data-product="${esc(p.id)}" ${unavailable ? "disabled" : ""}>${unavailable ? "Rupture de stock" : "Découvrir la pièce"}　→</button></div></article>`;
   }
   function empty(title, body) {
     return `<div class="empty"><div class="empty-symbol">◆</div><h3>${esc(title)}</h3><p>${esc(body)}</p><button class="btn btn-outline" data-route="shop">Explorer les collections</button></div>`;
@@ -984,17 +1022,134 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
         );
   }
   function newestProducts(items = products()) {
-    const date = p => {
-      const value = String(p.dateAjout || "").trim();
-      if (!/^\d{4}-\d{2}-\d{2}/.test(value)) return 0;
-      const parsed = Date.parse(value);
-      return Number.isFinite(parsed) ? parsed : 0;
-    };
-    return [...items].sort((a, b) => date(b) - date(a) || (b.sourceIndex ?? 0) - (a.sourceIndex ?? 0));
+    // Pas de tri par date implicite : ajouter une fiche EN HAUT de sa catégorie
+    // suffit à la placer avant les produits plus anciens.
+    return [...items].sort((a, b) => (a.sourceIndex ?? 0) - (b.sourceIndex ?? 0));
   }
+  function homeLatestProducts(all) {
+    const setting = state.region === "bretagne"
+      ? ACCUEIL.selectionDerniersAjoutsBretagne : ACCUEIL.selectionDerniersAjouts;
+    const matches = term => all.find(p => p.id === term || p.name === term || p.id.endsWith("::" + term));
+    const selection = [];
+    const seen = new Set();
+    const add = p => { if (p && !seen.has(p.id)) { seen.add(p.id); selection.push(p); } };
+    setting.forEach(term => add(matches(String(term))));
+    newestProducts(all).filter(p => p.dernierAjout).forEach(add);
+    // Compléter strictement par l'ordre du fichier : le premier produit
+    // de chaque catégorie reste toujours le plus récent dans sa famille.
+    newestProducts(all).forEach(add);
+    return selection.slice(0, Math.max(1, ACCUEIL.nombreDerniersAjouts));
+  }
+
+  // ⭐ AVIS VALIDÉS — UNE SEULE LIGNE À CHANGER APRÈS CRÉATION DE DUCKDNS :
+  // Remplacer VOTRE-SOUS-DOMAINE par le nom choisi sur duckdns.org.
+  const REVIEW_API_URL = "https://diamanblue.duckdns.org/avis-valides.json";
+  let reviewsFetchGeneration = 0;
+  async function loadApprovedReviews() {
+    const currentRegion = state.region;
+    const requestId = ++reviewsFetchGeneration;
+    if (REVIEW_API_URL.includes("VOTRE-SOUS-DOMAINE")) {
+      state.approvedReviews = [];
+      return; // configuration DuckDNS à compléter ; aucune erreur visuelle
+    }
+    try {
+      const url = `${REVIEW_API_URL}?region=${encodeURIComponent(currentRegion)}&v=${Date.now()}`;
+      const response = await fetch(url, { cache: "no-store", mode: "cors" });
+      if (!response.ok) throw new Error(`Avis indisponibles (${response.status})`);
+      const json = await response.json();
+      if (!Array.isArray(json.reviews)) throw new Error("Format des avis invalide");
+      if (requestId !== reviewsFetchGeneration || currentRegion !== state.region) return;
+      // L'API retourne les plus récents EN PREMIER.
+      state.approvedReviews = json.reviews.filter(r => r && r.region === currentRegion &&
+        (r.target === "general" || r.target === "product") && Number.isInteger(r.rating) &&
+        r.rating >= 1 && r.rating <= 5 && typeof r.text === "string").slice(0, 500);
+    } catch (error) {
+      if (requestId !== reviewsFetchGeneration || currentRegion !== state.region) return;
+      console.info("Avis publics temporairement indisponibles :", error.message);
+      state.approvedReviews = [];
+    }
+    if (["reviews", "home", "info"].includes(state.route)) render();
+    if ($("#product-dialog")?.open && state.activeProduct) renderProductDialog();
+  }
+  function reviewsPreview(target, productId) {
+    return (state.approvedReviews || []).filter(r => r.target === target &&
+      (target === "general" || r.product_id === productId));
+  }
+  function renderReviewCard(r) {
+    const rating = Math.max(1, Math.min(5, Number(r.rating) || 1));
+    return `<article class="db-review-card reveal"><div class="db-review-head"><strong>${esc(r.nickname || "Client")}</strong><span aria-label="${rating} étoiles sur 5">${"★".repeat(rating)}${"☆".repeat(5 - rating)}</span></div><p>${esc(r.text)}</p><small>Avis vérifié par la Maison</small></article>`;
+  }
+  function renderReviews() {
+    const general = reviewsPreview("general", "");
+    return `<div class="container db-reviews-page"><div class="page-head"><span class="eyebrow">DIAMANT BLEU · VOTRE PAROLE</span><h1 class="page-title">Les avis</h1><p>Les avis sont vérifiés avant publication, sans modification de leur contenu.</p></div>
+      <div class="db-review-actions"><button class="btn btn-gold" data-review-general>✦ DONNER MON AVIS</button><button class="btn btn-outline" data-route="shop">Voir les collections →</button></div>
+      <div class="db-review-list">${general.length ? general.map(renderReviewCard).join("") : '<div class="db-no-review">Pas encore d’avis général publié.</div>'}</div>
+      <div class="db-review-note">Pour laisser un avis sur un produit précis, ouvrez sa fiche dans le Shop et choisissez « Donner mon avis ».</div></div>`;
+  }
+  function renderNoelSection() {
+    if (!NOEL.actif) return "";
+    const product = products().find(p => NOEL.idProduit && (p.id === NOEL.idProduit || p.name === NOEL.idProduit));
+    const count = Math.max(0, Math.min(30, Number(NOEL.calendrierJours) || 30));
+    const chocolates = Math.max(0, Math.min(count, Number(NOEL.joursChocolat) || 15));
+    const img = safeUrl(NOEL.image);
+    return `<section class="db-noel-section ${img ? "has-image" : "no-image"} reveal" aria-label="Collection des fêtes"><div class="db-noel-content">
+      <span class="db-noel-eyebrow">❄ ÉDITION DE NOËL · DIAMANT BLEU ❄</span>
+      <h2>${esc(NOEL.titre)}</h2><p>${esc(NOEL.sousTitre)}</p>
+      <div class="db-noel-highlights"><span>🎁 Calendrier surprise</span><span>☕ Tasse</span><span>🔥 Clipper</span></div>
+      <p class="db-noel-legend">Un calendrier de <b>${count} cases</b> : ${chocolates} jours chocolat 🍫 et ${count - chocolates} jours surprise produit 🎁.</p>
+      <details class="db-noel-calendar"><summary>Découvrir les ${count} cases　⌄</summary><div class="db-noel-doors">${Array.from({ length: count }, (_, i) => `<button type="button" class="db-noel-door ${state.noelOpened.has(i + 1) ? "is-open" : ""}" data-noel-door="${i + 1}" data-noel-kind="${i % 2 === 0 ? "choco" : "produit"}" aria-pressed="${state.noelOpened.has(i + 1)}" aria-label="Ouvrir la case ${i + 1}">${state.noelOpened.has(i + 1) ? (i % 2 === 0 ? "🍫" : "🎁") : i + 1}</button>`).join("")}</div><small>Les contenus précis restent des surprises et ne sont pas annoncés ici.</small></details>
+      ${product ? `<button type="button" class="btn btn-gold" data-product="${esc(product.id)}">DÉCOUVRIR LE PACK →</button>` : '<span class="db-noel-coming">La fiche du pack et son tarif seront ajoutés prochainement.</span>'}
+      </div>${img ? `<div class="db-noel-media"><img src="${esc(img)}" alt="Coffret de Noël Diamant Bleu" loading="lazy" onerror="this.closest('.db-noel-media').style.display='none'"></div>` : ""}</section>`;
+  }
+  function openReviewDialog(product = null) {
+    const dialog = $("#review-dialog");
+    if (!dialog || !state.region) return;
+    if ($("#product-dialog")?.open) $("#product-dialog").close();
+    $("#review-target-label").textContent = product ? `Produit : ${product.name}` : "Avis général sur la boutique";
+    $("#review-target-id").value = product?.id || "";
+    $("#review-form").reset();
+    $("#review-warning").hidden = true;
+    if (!dialog.open) dialog.showModal();
+  }
+  function submitReview(event) {
+    event.preventDefault();
+    const form = event.target;
+    if (!form.reportValidity()) return;
+    const nickname = form.elements.nickname.value.trim();
+    const rating = Number(form.elements.rating.value);
+    const text = form.elements.review.value.trim();
+    const productId = form.elements.product_id.value;
+    if (nickname.length < 2 || nickname.length > 35 || text.length < 15 || text.length > 650 || !Number.isInteger(rating) || rating < 1 || rating > 5) {
+      $("#review-warning").textContent = "Merci de compléter un pseudo, une note et un texte d’au moins 15 caractères.";
+      $("#review-warning").hidden = false;
+      return;
+    }
+    if (productId && !productById(productId)) return;
+    // WebApp.sendData est réservé aux Mini Apps ouvertes via le clavier du bot.
+    if (typeof tg?.sendData !== "function" || new URLSearchParams(location.search).get("via") !== "keyboard") {
+      $("#review-warning").textContent = "Pour envoyer ton avis, ouvre Diamant Bleu avec le bouton 💎 du clavier dans le bot Telegram (pas depuis un lien navigateur).";
+      $("#review-warning").hidden = false;
+      return;
+    }
+    const payload = JSON.stringify({ kind: "diamant_bleu_review", version: 1,
+      region: state.region, target: productId ? "product" : "general",
+      product_id: productId, nickname, rating, text });
+    if (new TextEncoder().encode(payload).length > 4096) {
+      $("#review-warning").textContent = "Avis trop long pour Telegram.";
+      $("#review-warning").hidden = false;
+      return;
+    }
+    try {
+      tg.sendData(payload); // l'application Telegram se ferme après cet envoi
+    } catch {
+      $("#review-warning").textContent = "Impossible d'envoyer l'avis. Réouvre la Mini App depuis le bot Telegram.";
+      $("#review-warning").hidden = false;
+    }
+  }
+
   function renderHome() {
     const all = products();
-    const latest = newestProducts(all).slice(0, 4);
+    const latest = homeLatestProducts(all);
     const grouped = SHOP_GROUPS.map(g => {
       const collection = newestProducts(all.filter(p => p.shop_group === g.id));
       const availableSubs = visibleShopSubs(g).filter(s => collection.some(p => p.shop_sub === s.id));
@@ -1018,6 +1173,10 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
           <p>Découvrez les dernières pièces intégrées à notre sélection.</p></div>
           <button class="db-inline-link" data-route="shop">TOUT VOIR ↗</button></header>
           ${latest.length ? `<div class="products-grid db-home-products">${latest.map(productCard).join("")}</div>` : `<div class="db-home-soon db-home-empty">Les premières pièces arrivent prochainement.</div>`}
+        </section>
+        ${renderNoelSection()}
+        <section class="db-home-reviews db-featured-section reveal"><header class="db-fast-heading"><div><span class="eyebrow">VOTRE EXPÉRIENCE</span><h2>Les avis de la Maison</h2><p>Retours publiés après vérification.</p></div><button class="db-inline-link" type="button" data-route="reviews">LIRE / DONNER UN AVIS ↗</button></header>
+          ${reviewsPreview("general", "").slice(0, 2).map(renderReviewCard).join("") || '<p class="db-no-review">Aucun avis publié pour cette boutique.</p>'}
         </section>
         <section class="db-home-collections db-featured-section"><div class="db-fast-heading"><div><span class="eyebrow">SÉLECTIONS PAR UNIVERS</span><h2>À chaque pièce <em>sa collection</em></h2>
         <p>Les références sont regroupées par famille, sans mélange.</p></div></div>
@@ -1198,38 +1357,101 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
         "",
       )}</div><div class="eyebrow">02 / COORDONNÉES</div><div class="field"><label for="cust-name">Nom ou pseudo</label><input class="form-input" name="name" id="cust-name" maxlength="100" required placeholder="Votre nom" value="${esc(state.checkout.name)}"></div><div class="field"><label for="cust-phone">Téléphone de contact</label><input class="form-input" name="phone" id="cust-phone" maxlength="40" required placeholder="Numéro joignable" value="${esc(state.checkout.phone)}"></div><div class="field" id="address-field" ${state.checkout.fulfillment === "pickup" ? "hidden" : ""}><label for="cust-address">Adresse de livraison / expédition</label><textarea class="form-textarea" id="cust-address" name="address" maxlength="500" ${state.checkout.fulfillment === "pickup" ? "" : "required"} placeholder="Adresse, code postal, ville">${esc(state.checkout.address)}</textarea></div><div class="field"><label for="cust-notes">Précisions (facultatif)</label><textarea class="form-textarea" id="cust-notes" name="notes" maxlength="300" placeholder="Précisions de commande">${esc(state.checkout.notes)}</textarea></div><div id="quote-notice" class="notice">💬 WhatsApp s'ouvrira avec votre message prérempli. Vérifiez-le, puis appuyez sur <b>Envoyer</b> dans WhatsApp. <a id="whatsapp-fallback" class="whatsapp-fallback" href="https://wa.me/33671893855" target="_blank" rel="noopener noreferrer" hidden>Si WhatsApp ne s'ouvre pas, toucher ici ↗</a></div><button class="btn btn-gold btn-block" type="submit" id="order-submit">💬 OUVRIR WHATSAPP AVEC MA DEMANDE　✦</button><p class="muted" style="font-size:11px;line-height:1.8">Aucun paiement n'est réalisé ici. La demande n'est transmise que lorsque vous appuyez sur Envoyer dans WhatsApp ; elle doit ensuite être confirmée par la boutique.</p></form><div id="checkout-summary">${renderSummary(true)}</div></div></div>`;
   }
+  /* ════════════════════════════════════════════════════════════════
+     PAGE INFOS PRESTIGE — avis d'abord, réseaux clairement identifiés.
+     Les liens sont lus depuis shopSettings (par région) ; aucune URL inventée.
+     ════════════════════════════════════════════════════════════════ */
   function contactButtons() {
     const s = state.catalog.settings || {};
-    return (
-      [
-        ["Telegram", s.contact_telegram],
-        ["WhatsApp", s.contact_whatsapp],
-        ["Instagram", s.contact_instagram],
-        ["Signal", s.contact_signal],
-      ]
-        .filter(([_, u]) => safeUrl(u))
-        .map(
-          ([name, u]) =>
-            `<a class="btn btn-outline" href="${esc(safeUrl(u))}" target="_blank" rel="noopener noreferrer">${esc(name)}　↗</a>`,
-        )
-        .join("") ||
-      '<span class="muted">Nos liens de contact seront bientôt disponibles.</span>'
-    );
+    const networks = [
+      { name: "WhatsApp", key: "contact_whatsapp", icon: "💬", detail: "Écrivez directement à notre équipe", action: "OUVRIR WHATSAPP", tone: "whatsapp" },
+      { name: "Telegram", key: "contact_telegram", icon: "✈️", detail: "Retrouvez notre canal ou notre contact", action: "OUVRIR TELEGRAM", tone: "telegram" },
+      { name: "Instagram", key: "contact_instagram", icon: "📸", detail: "Photos et actualités de la Maison", action: "VOIR INSTAGRAM", tone: "instagram" },
+      { name: "Signal", key: "contact_signal", icon: "🔒", detail: "Notre contact sur Signal", action: "OUVRIR SIGNAL", tone: "signal" },
+      { name: "Snapchat", key: "contact_snapchat", icon: "👻", detail: "Suivez nos nouveautés sur Snapchat", action: "VOIR SNAPCHAT", tone: "snapchat" },
+    ];
+    // Les vrais liens d'abord : tous les réseaux restent identifiables,
+    // mais une carte sans adresse ne se présente jamais comme cliquable.
+    return networks.map(network => ({ ...network, href: safeUrl(s[network.key] || "") }))
+      .sort((a, b) => Number(Boolean(b.href)) - Number(Boolean(a.href)))
+      .map(({ name, icon, detail, action, tone, href }) => {
+        const body = `<span class="db-social-icon" aria-hidden="true">${icon}</span>
+          <span class="db-social-copy"><strong>${name}</strong><small>${detail}</small></span>
+          <span class="db-social-action">${href ? `${action} <span aria-hidden="true">↗</span>` : "LIEN À VENIR"}</span>`;
+        return href
+          ? `<a class="db-social-card db-social-${tone} is-linked reveal" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${name} : ouvrir le lien externe">${body}</a>`
+          : `<div class="db-social-card db-social-${tone} is-pending reveal" aria-label="${name} : lien pas encore disponible">${body}</div>`;
+      }).join("");
   }
   function renderInfo() {
     const s = state.catalog.settings || {};
-    return `<div class="container"><div class="page-head"><div class="eyebrow">BIENVENUE CHEZ NOUS</div><h1 class="page-title">La Maison</h1><p>${esc(s.info || "Bienvenue chez Diamant Bleu.")}</p></div><div class="info-grid"><article class="glass info-box"><span class="info-icon">✧</span><h3>La sélection</h3><p>Des collections présentées avec soin, pour découvrir facilement les produits.</p></article><article class="glass info-box"><span class="info-icon">◇</span><h3>Le service</h3><p>Livraison, retrait ou expédition selon les possibilités de votre région.</p></article><article class="glass info-box"><span class="info-icon">✦</span><h3>La simplicité</h3><p>Choisissez vos produits, préparez votre panier et retrouvez votre demande préremplie sur WhatsApp.</p></article></div><div class="section"><div class="section-heading"><div><div class="eyebrow">INFOS PRATIQUES</div><h2>Vos questions</h2></div></div><div class="faq"><details><summary>Comment passer commande ?</summary><p>Ajoutez vos produits au panier, complétez vos coordonnées, puis ouvrez WhatsApp avec votre message prérempli. Appuyez sur Envoyer dans WhatsApp pour transmettre la demande, qui doit ensuite être confirmée par la boutique.</p></details><details><summary>Comment voir les nouveautés ?</summary><p>Rouvrez la boutique après une mise à jour du catalogue publiée sur GitHub.</p></details><details><summary>Comment ajouter une photo à ma sélection ?</summary><p>Chaque produit peut afficher plusieurs images et vidéos.</p></details></div></div><div class="section"><div class="section-heading"><div><div class="eyebrow">RESTONS EN CONTACT</div><h2>Nous contacter</h2></div></div><div class="contact-grid">${contactButtons()}</div></div></div>`;
+    const general = reviewsPreview("general", "");
+    const reviewCount = general.length;
+    const avg = reviewCount ? (general.reduce((sum, review) => sum + Number(review.rating || 0), 0) / reviewCount) : null;
+    const latest = general[0];
+    const regionName = REGIONS[state.region]?.name || "DIAMANT BLEU";
+    const countLabel = reviewCount === 1 ? "avis général publié" : "avis généraux publiés";
+    return `<div class="container db-info-prestige">
+      <section class="db-info-reviews-hero reveal" aria-label="Avis clients — accès rapide">
+        <div class="db-info-review-intro">
+          <span class="db-info-kicker">✦ LA MAISON DIAMANT BLEU · ${esc(regionName)} ✦</span>
+          <span class="db-info-review-label"><span aria-hidden="true">★</span> VOTRE AVIS COMPTE</span>
+          <h1>Vos avis, <em>notre signature.</em></h1>
+          <p>Partagez votre expérience ou découvrez les retours déjà publiés. Chaque avis est soumis à validation avant d'apparaître ici.</p>
+          <div class="db-info-review-meta">
+            <span class="db-info-review-total"><strong>${reviewCount}</strong><span>${countLabel}</span></span>
+            ${avg !== null ? `<span class="db-info-review-average"><strong>★ ${avg.toFixed(1).replace(".", ",")}/5</strong><small>Moyenne des avis publiés</small></span>` : `<span class="db-info-review-average db-info-awaiting"><strong>✧ Vos retours</strong><small>La parole est à vous</small></span>`}
+          </div>
+          <div class="db-info-review-buttons">
+            <button type="button" class="btn btn-gold" data-review-general>⭐ DONNER MON AVIS</button>
+            <button type="button" class="btn btn-outline" data-route="reviews">LIRE TOUS LES AVIS <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+        <div class="db-info-review-spotlight">
+          <span class="db-info-spotlight-title">✦ ${latest ? "UN AVIS DE LA MAISON" : "À VOUS LA PAROLE"}</span>
+          ${latest ? `<div class="db-info-review-feature">${renderReviewCard(latest)}</div>` : `<div class="db-info-no-review"><div class="db-info-no-review-stars" aria-hidden="true">☆☆☆☆☆</div><strong>Le premier avis sera peut-être le vôtre.</strong><p>Les témoignages approuvés s'afficheront ici automatiquement.</p><button type="button" class="db-inline-link" data-review-general>LAISSER UN AVIS ↗</button></div>`}
+          <span class="db-info-review-trust"><span aria-hidden="true">◆</span> Avis publiés après vérification</span>
+        </div>
+      </section>
+
+      <section class="db-info-social-section" aria-labelledby="db-info-social-title">
+        <header class="db-info-section-head reveal"><div><span class="eyebrow">02 / NOS RÉSEAUX</span><h2 id="db-info-social-title">Restons <em>connectés.</em></h2><p>Choisissez le réseau qui vous convient. Les cartes actives ouvrent directement le contact officiel renseigné pour votre région.</p></div><span class="db-info-section-symbol" aria-hidden="true">↗</span></header>
+        <div class="db-info-social-grid">${contactButtons()}</div>
+        <p class="db-info-social-footnote">✦ Les cartes marquées « Lien à venir » ne sont pas encore configurées pour cette boutique.</p>
+      </section>
+
+      <section class="db-info-about-section" aria-labelledby="db-info-about-title">
+        <header class="db-info-section-head reveal"><div><span class="eyebrow">03 / LA MAISON</span><h2 id="db-info-about-title">L'esprit Diamant Bleu.</h2><p>${esc(s.info || "Bienvenue chez Diamant Bleu.")}</p></div></header>
+        <div class="db-info-benefits">
+          <article class="db-info-benefit glass reveal"><span aria-hidden="true">✧</span><h3>La sélection</h3><p>Des collections organisées et des fiches détaillées pour explorer facilement chaque catégorie.</p></article>
+          <article class="db-info-benefit glass reveal"><span aria-hidden="true">◇</span><h3>Le service</h3><p>Retrouvez les modalités de livraison, de retrait ou d'expédition selon votre région.</p></article>
+          <article class="db-info-benefit glass reveal"><span aria-hidden="true">✦</span><h3>Le contact</h3><p>Accédez rapidement à nos réseaux officiels et aux informations de la Maison.</p></article>
+        </div>
+      </section>
+
+      <section class="db-info-faq-section" aria-labelledby="db-info-faq-title">
+        <header class="db-info-section-head reveal"><div><span class="eyebrow">04 / QUESTIONS FRÉQUENTES</span><h2 id="db-info-faq-title">Besoin d'une info ?</h2></div></header>
+        <div class="db-info-faq-list faq">
+          <details><summary>Comment contacter la boutique ?</summary><p>Utilisez les cartes de réseaux ci-dessus. Seules les cartes indiquant « Ouvrir » ou « Voir » disposent d'un lien actif.</p></details>
+          <details><summary>Comment laisser un avis ?</summary><p>Appuyez sur « Donner mon avis », choisissez une note et rédigez votre commentaire. Ouvrez la Mini App depuis le bouton du clavier Telegram pour l'envoyer. Il apparaîtra après validation par notre équipe.</p></details>
+          <details><summary>Où retrouver les avis sur chaque produit ?</summary><p>Les avis propres à un produit sont consultables depuis sa fiche dans le Shop. Vous pouvez également laisser un avis sur le produit depuis cette fiche.</p></details>
+          <details><summary>Comment suivre les nouveautés ?</summary><p>Les derniers ajouts sont présentés sur la page d'accueil, puis classés par collection dans le Shop.</p></details>
+        </div>
+      </section>
+    </div>`;
   }
   function renderError() {
     return `<div class="container"><div class="page-head"><h1 class="page-title">Catalogue indisponible</h1><p>Vérifie les tableaux appData et appDataBretagne de script.js.</p><div class="notice warn error-box">${esc(state.error)}</div><button class="btn btn-outline" id="retry-load">Réessayer</button></div></div>`;
   }
   function navigate(route) {
     if (
-      !["home", "shop", "favorites", "cart", "checkout", "info"].includes(route)
+      !["home", "shop", "favorites", "cart", "checkout", "info", "reviews"].includes(route)
     )
       route = "home";
     state.route = route;
     render();
+    // Rafraîchissement des avis à chaque visite de la page dédiée.
+    if (route === "reviews" || route === "info") loadApprovedReviews();
     scrollTo({ top: 0, behavior: "instant" });
     if (!reduceMotion())
       $("#view")?.animate(
@@ -1259,6 +1481,7 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
       cart: renderCart,
       checkout: renderCheckout,
       info: renderInfo,
+      reviews: renderReviews,
     };
     view.innerHTML = map[state.route]?.() || renderHome();
     document
@@ -1411,6 +1634,8 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
       m = medias[state.galleryIndex],
       v = p.variants?.[state.activeVariant];
     const unavailable = p.stock != null && Number(p.stock) <= 0;
+    const bestSellerText = String(p.bestSellerVariant || "");
+    const productReviews = reviewsPreview("product", p.id);
     const imageFallback = medias.find((x) => x.type === "image")?.url || "";
     const poster = imageFallback ? ` poster="${esc(imageFallback)}"` : "";
     const gallery = m
@@ -1429,7 +1654,7 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
         : "";
     $("#dialog-content").innerHTML = `<div class="modal-wrap luxe-modal">
       <div class="modal-gallery"><div class="gallery-stage"><button class="close-dialog" type="button" data-close="product" aria-label="Fermer la fiche">✕</button>${gallery}${medias.length ? `<span class="gallery-index">${String(state.galleryIndex + 1).padStart(2, "0")} <i>/</i> ${String(medias.length).padStart(2, "0")}</span>` : ""}${medias.length > 1 ? `<div class="gallery-arrows"><button type="button" data-gallery="-1" aria-label="Média précédent">‹</button><button type="button" data-gallery="1" aria-label="Média suivant">›</button></div>` : ""}</div>${thumbs}</div>
-      <div class="modal-details"><div class="modal-eyebrow">✦ &nbsp; DIAMANT BLEU · ${esc(REGIONS[state.region]?.name || "")}</div><span class="eyebrow">${esc(p.subcategory || catById(p.category_id)?.name || "COLLECTION")}</span><h2>${esc(p.name)}</h2><div class="modal-price-row"><span class="price" id="modal-price">${fmt(v?.price)}</span>${p.badge ? `<span class="modal-badge">✦ ${esc(p.badge)}</span>` : ""}</div><div class="description-wrap">${description}</div><div class="section-divider"></div><div class="eyebrow">CHOISIR UNE VARIANTE</div><div class="variant-grid">${(p.variants || []).map((option, i) => `<button class="variant ${i === state.activeVariant ? "active" : ""}" type="button" data-choice="${i}" aria-pressed="${i === state.activeVariant}">${esc(option.label)}<b>${fmt(option.price)}</b></button>`).join("")}</div><div class="eyebrow">QUANTITÉ</div><div class="qty-controls" style="margin-top:12px"><button type="button" data-modal-qty="-1" aria-label="Réduire la quantité">−</button><strong id="modal-quantity">${state.quantity}</strong><button type="button" data-modal-qty="1" aria-label="Augmenter la quantité">+</button><span class="muted" style="font-size:11px">${unavailable ? "Rupture de stock" : p.stock == null ? "Disponible" : `${p.stock} disponible(s)`}</span></div><div class="modal-buy"><button class="btn btn-gold" id="modal-add" type="button" ${unavailable ? "disabled" : ""}>AJOUTER AU PANIER · ${fmt(money(v?.price) * state.quantity)}</button></div><small class="modal-fineprint">✦ &nbsp; Le détail fait la différence.</small></div></div>`;
+      <div class="modal-details"><div class="modal-eyebrow">✦ &nbsp; DIAMANT BLEU · ${esc(REGIONS[state.region]?.name || "")}</div><span class="eyebrow">${esc(p.subcategory || catById(p.category_id)?.name || "COLLECTION")}</span><h2>${esc(p.name)}</h2><div class="modal-price-row"><span class="price" id="modal-price">${fmt(v?.price)}</span>${p.badge ? `<span class="modal-badge">✦ ${esc(p.badge)}</span>` : ""}</div><div class="description-wrap">${description}</div><div class="section-divider"></div><div class="eyebrow">CHOISIR UNE VARIANTE</div><div class="variant-grid">${(p.variants || []).map((option, i) => `<button class="variant ${i === state.activeVariant ? "active" : ""}" type="button" data-choice="${i}" aria-pressed="${i === state.activeVariant}">${esc(option.label)}${bestSellerText && normalizeShopText(option.label) === normalizeShopText(bestSellerText) ? '<span class="db-variant-best">★ BEST-SELLER</span>' : ""}<b>${fmt(option.price)}</b></button>`).join("")}</div><div class="eyebrow">QUANTITÉ</div><div class="qty-controls" style="margin-top:12px"><button type="button" data-modal-qty="-1" aria-label="Réduire la quantité">−</button><strong id="modal-quantity">${state.quantity}</strong><button type="button" data-modal-qty="1" aria-label="Augmenter la quantité">+</button><span class="muted" style="font-size:11px">${unavailable ? "Rupture de stock" : p.stock == null ? "Disponible" : `${p.stock} disponible(s)`}</span></div><div class="modal-buy"><button class="btn btn-gold" id="modal-add" type="button" ${unavailable ? "disabled" : ""}>AJOUTER AU PANIER · ${fmt(money(v?.price) * state.quantity)}</button></div><section class="db-product-reviews"><div class="db-product-review-head"><strong>⭐ Avis sur cette pièce (${productReviews.length})</strong><button type="button" class="db-inline-link" data-review-product="${esc(p.id)}">DONNER UN AVIS ↗</button></div>${productReviews.length ? productReviews.slice(0, 3).map(renderReviewCard).join("") : '<small>Aucun avis publié pour le moment.</small>'}</section><small class="modal-fineprint">✦ &nbsp; Le détail fait la différence.</small></div></div>`;
     const video = $("#active-product-video");
     if (video) {
       video.addEventListener("play", () => {
@@ -1610,6 +1835,21 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
     }
   }
   document.addEventListener("click", (e) => {
+    const door = e.target.closest("[data-noel-door]");
+    if (door) {
+      const num = Number(door.dataset.noelDoor);
+      if (state.noelOpened.has(num)) state.noelOpened.delete(num);
+      else state.noelOpened.add(num);
+      door.classList.toggle("is-open", state.noelOpened.has(num));
+      door.setAttribute("aria-pressed", String(state.noelOpened.has(num)));
+      door.textContent = state.noelOpened.has(num) ? (num % 2 === 1 ? "🍫" : "🎁") : String(num);
+      try { localStorage.setItem("db_" + state.region + "_noel_doors", JSON.stringify([...state.noelOpened])); } catch {}
+      return;
+    }
+    if (e.target.closest("[data-review-general]")) { openReviewDialog(); return; }
+    const productReviewButton = e.target.closest("[data-review-product]");
+    if (productReviewButton) { openReviewDialog(productById(productReviewButton.dataset.reviewProduct)); return; }
+    if (e.target.closest("[data-close-review]")) { $("#review-dialog")?.close(); return; }
     const route = e.target.closest("[data-route]");
     if (route) {
       e.preventDefault();
@@ -1788,12 +2028,13 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
   });
   document.addEventListener("submit", (e) => {
     if (e.target?.id === "checkout-form") submitOrder(e);
+    if (e.target?.id === "review-form") submitReview(e);
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Enter" && e.target.matches("[data-product]"))
       openProduct(e.target.dataset.product);
   });
-  for (const id of ["product-dialog", "media-dialog"]) {
+  for (const id of ["product-dialog", "media-dialog", "review-dialog"]) {
     const el = $("#" + id);
     el.addEventListener("click", (ev) => {
       if (ev.target === el) el.close();
@@ -2020,6 +2261,9 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
     state.query = "";
     state.sort = "recent";
     state.favorites = new Set(loadJSON(region + "_favorites") || []);
+    state.approvedReviews = [];
+    state.noelOpened = new Set(loadJSON(region + "_noel_doors") || []);
+    loadApprovedReviews();
     state.cart = loadJSON(region + "_cart") || [];
     state.checkout = {
       fulfillment: "delivery",

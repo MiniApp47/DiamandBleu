@@ -13,9 +13,9 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=wa-20261126">
+  <link rel="stylesheet" href="style.css?v=infos-premium-20261208">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="script.js?v=wa-20261126" defer></script>
+  <script src="script.js?v=infos-premium-20261208" defer></script>
 </head>
 
 <body class="region-locked">
@@ -90,7 +90,7 @@
           id="brand-region">ÎLE-DE-FRANCE</small></span>
     </a>
     <nav class="desktop-links" aria-label="Navigation principale"><a href="#home" data-route="home">Accueil</a><a
-        href="#shop" data-route="shop">Collections</a><a href="#info" data-route="info">La Maison</a></nav>
+        href="#shop" data-route="shop">Collections</a><a href="#info" data-route="info">La Maison</a><a href="#reviews" data-route="reviews">Avis ⭐</a></nav>
     <div class="head-actions">
       <div class="floating-controls">
         <button id="music-toggle" class="floating-control" aria-label="Activer la musique" aria-pressed="false"
@@ -138,6 +138,19 @@
   <dialog id="media-dialog" class="media-dialog" aria-label="Agrandir le média"><button class="close-dialog"
       data-close="media">✕</button>
     <div id="media-content"></div>
+  </dialog>
+  <dialog id="review-dialog" class="db-review-dialog" aria-label="Déposer un avis Diamant Bleu">
+    <div class="db-review-dialog-inner"><button type="button" class="close-dialog" data-close-review aria-label="Fermer">✕</button>
+      <span class="eyebrow">✦ DIAMANT BLEU</span><h2>Donner mon avis</h2><p id="review-target-label" class="muted"></p>
+      <form id="review-form"><input type="hidden" name="product_id" id="review-target-id">
+        <label for="review-nickname">Pseudo public</label><input id="review-nickname" class="form-input" name="nickname" minlength="2" maxlength="35" required placeholder="Votre pseudo (pas de téléphone)">
+        <label for="review-rating">Votre note</label><select class="form-select" name="rating" id="review-rating" required><option value="5">★★★★★ · 5 étoiles</option><option value="4">★★★★☆ · 4 étoiles</option><option value="3">★★★☆☆ · 3 étoiles</option><option value="2">★★☆☆☆ · 2 étoiles</option><option value="1">★☆☆☆☆ · 1 étoile</option></select>
+        <label for="review-message">Votre expérience</label><textarea class="form-textarea" id="review-message" name="review" required minlength="15" maxlength="650" rows="5" placeholder="Votre avis sincère (15 à 650 caractères)…"></textarea>
+        <p class="db-review-disclaimer">L'avis est envoyé aux administrateurs Telegram. Seuls le pseudo, la note et le texte peuvent être publiés après validation. N'indiquez aucune donnée personnelle.</p>
+        <p id="review-warning" class="notice warn" role="alert" hidden></p>
+        <button class="btn btn-gold btn-block" type="submit">📨 ENVOYER AUX ADMINS DU BOT</button>
+      </form>
+    </div>
   </dialog>
   <template id="sparkle"><span class="sparkle" aria-hidden="true">✦</span></template>
 </body>
