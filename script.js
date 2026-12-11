@@ -60,6 +60,145 @@ Tous les détails de mon produit.`,
   // ==============================================================
   const appData = [
     {
+      id: "Bonbons",
+      name: "Bonbons 🍬",
+      type: "Bonbons",
+      quality: "Bonbons 🍬",
+      image: "CategB.png", // Ton image de catégorie Weed
+
+      products: [
+        {
+          id: "MARGARITA BAR 🍪🟢",
+          flag: "🇺🇸",
+          name: "MARGARITA BAR 🍪🟢",
+          farm: "🟢🍪 COOKIES",
+          promoEligible: true,
+          type: "Bonbons 🍬",
+          sousCategorie: "bonbon",
+          image: "ProductMGB.jpg",
+          images: ["ProductMGB1.jpg","ProductMGB2.jpg"],
+          video: "",
+          description: `🟢🍪 COOKIES – MARGARITA BAR 🍪🟢
+Delta 9 Gummies – Infused
+
+📋 Caractéristiques indiquées sur le sachet :
+🍬 10 gummies par sachet
+🧪 10 mg par gummies
+📦 100 mg par sachet
+🍀 extrait de Margarita bar 37%thc 🔥
+⚖️ Poids net : 50 g
+🔞 Interdit aux mineurs`,
+          tarifs: [
+            { weight: "1 paquet", price: 20.0 },
+            { weight: "3 paquets", price: 50.0 },
+          ],
+        },
+        {
+          id: "CEREAL MILK 🍪🔵",
+          flag: "🇺🇸",
+          name: "CEREAL MILK 🍪🔵",
+          farm: "🔵🍪 COOKIES",
+          promoEligible: true,
+          type: "Bonbons 🍬",
+          sousCategorie: "bonbon",
+          image: "ProductCML.jpg",
+          images: ["ProductCML1.jpg","ProductCML2.jpg"],
+          video: "",
+          description: `🔵🍪 COOKIES – CEREAL MILK 🍪🔵
+Delta 9 Gummies – Infused
+
+📋 Caractéristiques du produit :
+🍬 10 gummies par sachet
+🧪 10 mg le gummies de 5g 🤝
+⚖️ 100 mg au total par sachet
+📦 Poids net : 50 g
+🌿 Extrait de Céreal milk 🇺🇸
+📍Cali cookies dispencary 🔥🤝
+🔞 Interdit aux mineurs`,
+          tarifs: [
+            { weight: "1 paquet", price: 20.0 },
+            { weight: "3 paquets", price: 50.0 },
+          ],
+        },
+        {
+          id: "LONDON POUND CAKE 75 🍰🇺🇸",
+          flag: "🇺🇸",
+          name: "LONDON POUND CAKE 75 🍰🇺🇸",
+          farm: "🇺🇸🍰 COOKIES",
+          promoEligible: true,
+          type: "Bonbons 🍬",
+          sousCategorie: "bonbon",
+          image: "ProductLDN.jpg",
+          images: ["ProductLDN1.jpg","ProductLDN2.jpg"],
+          video: "",
+          description: `🇺🇸🍰COOKIES – LONDON POUND CAKE 75 🍰🇺🇸
+━━━━━━━━━━━━━━
+🇺🇸 California Dispensary Style
+
+📦 FICHE PRODUIT
+🍪 Marque : Cookies
+🟡 Référence : London Pound Cake 75
+🌿 Gamme : London pound cake 39% thc 🔥📍
+🍬 Format : 10 gummies de 5g 
+🧪 Dosage 10 mg par gummies
+⚖️ Total : 100 mg par pack
+📦 Poids net : 50 g`,
+          tarifs: [
+            { weight: "1 paquet", price: 20.0 },
+            { weight: "3 paquets", price: 50.0 },
+          ],
+        },
+      ],
+    },
+    {
+      id: "Weed",
+      name: "Weed 🌿",
+      type: "Weed",
+      quality: "Weed 🌿",
+      image: "CategW.jpg", // Ton image de catégorie Weed
+
+      products: [
+        {
+          id: "🍭 ZKITTLEZ",
+          flag: "🇺🇸",
+          name: "🍭 ZKITTLEZ",
+          farm: "🌈🍬 MOE GREEN’S 🍬🌈",
+          promoEligible: true,
+          type: "Weed 🌿",
+          sousCategorie: "jars-us",
+          image: "ProductZK.jpg",
+          images: ["ProductZK1.jpg"],
+          video: "VideoZK.mov",
+          description: `🌈🍬 MOE GREEN’S 🍬🌈
+🇺🇸 SAN FRANCISCO — CALIFORNIA
+
+🏆 CALI TOP SHELF A+ 💎
+
+🍭 STRAIN : ZKITTLEZ
+🌿 GÉNÉTIQUE : HYBRIDE À DOMINANCE INDICA
+
+🍬 PROFIL AROMATIQUE
+La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlant fruits tropicaux, agrumes et notes sucrées légèrement acidulées. 🍊🍍
+
+💜 ASPECT DE LA FLEUR
+❄️ Têtes compactes, généreusement recouvertes de trichomes brillants.
+💜 Magnifiques nuances violettes et vertes.
+🧡 Pistils orangés bien visibles.
+💎 Aspect givré et particulièrement résineux.
+
+✨ COLLECTION TOP SHELF
+📦 FORMAT : BAG 3,5G
+
+🌈 MOE GREEN’S — ZKITTLEZ 💎`,
+          tarifs: [
+            { weight: "Bags de 3,5g", price: 50.0 },
+            { weight: "5 bags", price: 200.0 },
+            { weight: "10 bags", price: 360.0 },
+          ],
+        },
+      ],
+    },
+    {
       id: "Hash",
       name: "Hash 🌷",
       type: "Hash",
@@ -67,7 +206,124 @@ Tous les détails de mon produit.`,
       image: "CategH.jpg", // Ton image de catégorie Weed
 
       products: [
-         {
+          {
+          id: "💣💜 GLITTER BOMB 💜💣",
+          flag: "🇺🇸",
+          name: "💣💜 GLITTER BOMB 💜💣",
+          farm: "💎 DIAMANT BLEU × SULLY THERPS 💎",
+          promoEligible: true,
+          type: "Fresh Frozen 🧊",
+          sousCategorie: "frozen",
+          bestSellerVariant: "10g", // Exemple réglable manuellement
+          image: "ProductGB.png",
+          // images: ["ProductGB1.jpg"],
+          video: "VideoGB.mov",
+          description: `💣💜 GLITTER BOMB 💜💣
+💎DIAMANT BLEU × SULLY THERPS💎
+🎄 BÛCHETTE DE NOËL – FORMAT SCELLÉ 10G 🎄
+
+🇺🇸 COMPOUND GÉNÉTIQUE
+🧬
+Grape Gas #10 × OGKB Blueberry Headband.
+
+🍇 IDENTITÉ AROMATIQUE
+🫐 Notes de myrtille.
+🍇 Arômes de raisin.
+🍬 Nuances fruitées et sucrées.
+⛽ Notes gazeuses.
+🌿 Fond terreux et épicé.
+✨ Une lignée américaine reconnaissable par son association de notes de fruits noirs, de raisin et de gaz. 
+💙 DIAMANT BLEU × SULLY THERPS ❤️`,
+          tarifs: [
+            { weight: "5g", price: 60.0 },
+            { weight: "10g", price: 120.0 },
+            { weight: "25g", price: 250.0 },
+            { weight: "50g", price: 380.0 },
+            { weight: "100g", price: 650.0 },
+          ],
+        },
+          {
+          id: "🍑🧡 MOROCCAN PEACH 🧡🍑",
+          flag: "🇺🇸",
+          name: "🍑🧡 MOROCCAN PEACH 🧡🍑",
+          farm: "💎 DIAMANT BLEU × SULLY THERPS 💎",
+          promoEligible: true,
+          type: "Fresh Frozen 🧊",
+          sousCategorie: "frozen",
+          bestSellerVariant: "10g", // Exemple réglable manuellement
+          image: "ProductMP.jpg",
+          images: ["ProductMP1.jpg"],
+          video: "VideoMP.mov",
+          description: `🍑🧡 MOROCCAN PEACH 🧡🍑
+
+💎DIAMANT BLEU × SULLY THERPS💎
+🎄 BÛCHETTE DE NOËL – FORMAT SCELLÉ 10G 🎄
+
+🇺🇸 UNE GÉNÉTIQUE AUX ORIGINES AMÉRICAINES
+🧬Lemon Tree × Barbara Bud × Skorange.
+
+🍑 IDENTITÉ AROMATIQUE
+🍑 Notes de pêche mûre.
+🍋 Nuances citronnées.
+🍊 Touches fruitées et acidulées.
+🍬 Notes douces et sucrées.
+🌿 Une touche épicée en arrière-plan.
+✨ Une lignée reconnue pour son identité aromatique fruitée, dominée par les notes de pêche et d'agrumes. 
+💙 DIAMANT BLEU × SULLY THERPS ❤`,
+          tarifs: [
+            { weight: "5g", price: 60.0 },
+            { weight: "10g", price: 120.0 },
+            { weight: "25g", price: 250.0 },
+            { weight: "50g", price: 380.0 },
+            { weight: "100g", price: 650.0 },
+          ],
+        },
+          {
+          id: "🦞💙 BLUE LOBSTER 💙🦞",
+          flag: "🇺🇸",
+          name: "🦞💙 BLUE LOBSTER 💙🦞",
+          farm: "💎 DIAMANT BLEU × SULLY THERPS 💎",
+          promoEligible: true,
+          dernierAjout: true,
+          type: "Fresh Frozen 🧊",
+          sousCategorie: "frozen",
+          bestSellerVariant: "10g", // Exemple réglable manuellement
+          image: "ProductBL.jpg",
+          images: ["ProductBL1.jpg"],
+          video: "VideoBL.mov",
+          description: `💎 DIAMANT BLEU × SULLY THERPS 💎
+
+🎅 COLLECTION SPÉCIALE – BÛCHETTES DE NOËL 🎄
+
+✨ FORMAT SCELLÉ 10G ✨
+🦞💙 BLUE LOBSTER 💙🦞
+
+🇺🇸 UNE GÉNÉTIQUE AUX ORIGINES AMÉRICAINES
+
+🧬 Apples & Bananas × Eye Candy.
+
+🍇 IDENTITÉ AROMATIQUE
+🫐 Univers fruité et baies sauvages.
+🍬 Nuances douces et sucrées.
+🍇 Notes de raisin.
+⛽ Une touche gazeuse.
+🌿 Des nuances terreuses en arrière-plan.
+
+💎 L’ESPRIT BLUE LOBSTER
+
+Une génétique américaine à l’identité aromatique fruitée et gourmande, présentée dans notre collection spéciale de Noël.
+
+❤️‍🔥 DIAMANT BLEU × SULLY THERPS
+🎁 ÉDITION SPÉCIALE – 10G`,
+          tarifs: [
+            { weight: "5g", price: 60.0 },
+            { weight: "10g", price: 120.0 },
+            { weight: "25g", price: 250.0 },
+            { weight: "50g", price: 380.0 },
+            { weight: "100g", price: 650.0 },
+          ],
+        },
+        {
           id: "⛽ Sour Diesel × Jack Herer 🍋",
           flag: "🇺🇸",
           name: "⛽ Sour Diesel × Jack Herer 🍋",
@@ -78,8 +334,7 @@ Tous les détails de mon produit.`,
           image: "ProductSD.jpg",
           images: ["ProductSD1.jpg"],
           video: "VideoSD.mov",
-          description:
-            `🔴 DRY TECH × GOLDEN FARMS 🔴
+          description: `🔴 DRY TECH × GOLDEN FARMS 🔴
 ⛽ Sour Diesel × Jack Herer 🍋
 🧬 Static Sift
 ⚖️ Format : Olive de 10 g
@@ -96,7 +351,7 @@ Extérieur sec et cassant, cœur crémeux à l'ouverture. Aucune sensation de gr
             { weight: "2 olive", price: 250.0 },
           ],
         },
-         {
+        {
           id: "🍇 Purple Haze × White Widow 🕸️",
           flag: "🇺🇸",
           name: "🍇 Purple Haze × White Widow 🕸️",
@@ -107,8 +362,7 @@ Extérieur sec et cassant, cœur crémeux à l'ouverture. Aucune sensation de gr
           image: "ProductPH.jpg",
           images: ["ProductPH1.jpg"],
           video: "VideoPH.mov",
-          description:
-            `🔴 DRY TECH × GOLDEN FARMS 🔴
+          description: `🔴 DRY TECH × GOLDEN FARMS 🔴
 🍇 Purple Haze × White Widow 🕸️
 🧬 Static Sift
 ⚖️ Format : Olive de 10 g
@@ -136,8 +390,7 @@ Une résine compacte qui casse à l'extérieur et révèle une texture crémeuse
           image: "ProductBB.jpg",
           images: ["ProductBB1.jpg"],
           video: "VideoBB.mp4",
-          description:
-            `✨ Édition : New Season 2026
+          description: `✨ Édition : New Season 2026
 🧬 Génétique de référence : Lemon Cherry Gelato (LCG).
 🍒 Profil aromatique de la variété : cerise sucrée, notes citronnées, nuances florales et fond légèrement épicé et diesel.
 🍋 Terpènes associés : limonène et caryophyllène.                                                    💎 Disponible chez DIAMANT BLEU 🔵
@@ -159,8 +412,7 @@ Une résine compacte qui casse à l'extérieur et révèle une texture crémeuse
           image: "ProductCB.jpg",
           images: ["ProductCB1.jpg"],
           video: "VideoCB.mov",
-          description:
-            `✨ Édition : New Season 2026
+          description: `✨ Édition : New Season 2026
 🧬 Génétique de référence : Lemon Cherry Gelato (LCG).
 🍒 Profil aromatique de la variété : cerise sucrée, notes citronnées, nuances florales et fond légèrement épicé et diesel.
 🍋 Terpènes associés : limonène et caryophyllène.                                                    💎 Disponible chez DIAMANT BLEU 🔵
@@ -182,8 +434,7 @@ Une résine compacte qui casse à l'extérieur et révèle une texture crémeuse
           image: "ProductCI.jpg",
           images: ["ProductCI1.jpg"],
           video: "VideoCI.mov",
-          description:
-            `💎 DIAMANT BLEU PRÉSENTE 💎
+          description: `💎 DIAMANT BLEU PRÉSENTE 💎
 
 👑 STATIC PLATES — SEASON II 👑
 
@@ -221,8 +472,7 @@ Une résine compacte qui casse à l'extérieur et révèle une texture crémeuse
           image: "ProductAB.jpg",
           images: ["ProductAB1.jpg"],
           video: "VideoAB.mov",
-          description:
-            `💎 DIAMANT BLEU PRÉSENTE 💎
+          description: `💎 DIAMANT BLEU PRÉSENTE 💎
 
 👑 STATIC PLATES — SEASON II 👑
 
@@ -259,8 +509,7 @@ Une résine compacte qui casse à l'extérieur et révèle une texture crémeuse
           image: "ProductPR.jpg",
           images: ["ProductPR1.jpg"],
           video: "VideoPR.mov",
-          description:
-            `💎 DIAMANT BLEU PRÉSENTE 💎
+          description: `💎 DIAMANT BLEU PRÉSENTE 💎
 
 👑 STATIC PLATES — SEASON II 👑
 
@@ -285,7 +534,7 @@ Une résine compacte qui casse à l'extérieur et révèle une texture crémeuse
             { weight: "50g", price: 480.0 },
           ],
         },
-         {
+        {
           id: "Strawberry Banana 🍌",
           flag: "🇺🇸",
           name: "Strawberry Banana 🍌",
@@ -295,10 +544,9 @@ Une résine compacte qui casse à l'extérieur et révèle une texture crémeuse
           sousCategorie: "frozen",
           bestSellerVariant: "10g", // Exemple réglable manuellement
           image: "ProductSG2.jpg",
-          images: ["ProductSG.jpg","ProductSG1.jpg"],
+          images: ["ProductSG.jpg", "ProductSG1.jpg"],
           video: "VideoSG.mov",
-          description:
-              `🧊💎 MELT MOB 💎🧊
+          description: `🧊💎 MELT MOB 💎🧊
 🍓 Strain : Strawberry Banana 🍌
 ❄️ Catégorie : Fresh Frozen
 🥶 Process : Cold Cured
@@ -325,7 +573,7 @@ Une génétique à dominante indica caractérisée par un profil aromatique frui
             { weight: "100g", price: 650.0 },
           ],
         },
-       /*  {
+        /*  {
           id: "Black Maple 💣",
           flag: "🇺🇸",
           name: "Black Maple 💣",
@@ -355,10 +603,9 @@ Une génétique à dominante indica caractérisée par un profil aromatique frui
           type: "Fresh Frozen 🧊",
           sousCategorie: "frozen",
           image: "ProductGG2.jpg",
-          images: ["ProductGG.jpg","ProductGG1.jpg"],
+          images: ["ProductGG.jpg", "ProductGG1.jpg"],
           video: "VideoGG.mov",
-          description:
-            `🧊💎 MELT MOB 💎🧊
+          description: `🧊💎 MELT MOB 💎🧊
 🍇 Strain : Grape Gasoline
 ❄️ Catégorie : Fresh Frozen
 🥶 Process : Cold Cured
@@ -396,10 +643,9 @@ Ces caractéristiques correspondent au profil général de la génétique Grape 
           type: "Fresh Frozen 🧊",
           sousCategorie: "frozen",
           image: "ProductP2.jpg",
-          images: ["ProductP.jpg","ProductP1.jpg"],
+          images: ["ProductP.jpg", "ProductP1.jpg"],
           video: "VideoP.mov",
-          description:
-              `🧊💎 MELT MOB 💎🧊
+          description: `🧊💎 MELT MOB 💎🧊
 
 🥭 Strain : Papaya
 ❄️ Catégorie : Fresh Frozen
@@ -442,10 +688,9 @@ La Papaya est une génétique reconnue pour son profil aromatique tropical, frui
           type: "Fresh Frozen 🧊",
           sousCategorie: "frozen",
           image: "ProductPM2.jpg",
-          images: ["ProductPM.jpg","ProductPM1.jpg"],
+          images: ["ProductPM.jpg", "ProductPM1.jpg"],
           video: "VideoPM.mov",
-          description:
-              `🧊💎 MELT MOB 💎🧊
+          description: `🧊💎 MELT MOB 💎🧊
 
 🖊️ Strain : Permanent Marker
 ❄️ Catégorie : Fresh Frozen
@@ -630,7 +875,6 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
     },
   };
 
-
   /* ==============================================================
      💎 RÉGLAGES ACCUEIL / NOËL
      - Pour épingler une nouveauté, ajoute `dernierAjout: true,` dans
@@ -650,7 +894,9 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
   const NOEL = {
     actif: true, // passer à false après les fêtes
     titre: "Le coffret des fêtes",
-    sousTitre: "Calendrier · tasse · Clipper",
+    sousTitre: "30 surprises · tasse · Clipper",
+    offert: true, // mettre à false si le pack n'est plus offert
+    notification: true, // notification après l'animation d'entrée, 1 fois par session / région
     calendrierJours: 30, // 15 journées chocolat + 15 journées produit
     joursChocolat: 15,
     image: "", // facultatif : ex. "assets/pack-noel.jpg" si tu ajoutes une photo
@@ -682,57 +928,142 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
      =============================================================== */
   const SHOP_GROUPS = [
     {
+      id: "bonbon",
+      name: "Gummies 🍬",
+      number: "01",
+      symbol: "✦",
+      tagline: "Gummies, bonbons et friandises premium",
+      subs: [
+        {
+          id: "bonbon",
+          name: "Gummies 🍬",
+          note: "",
+          symbol: "✦",
+        },
+      ],
+    },
+    {
       id: "top-shelf",
       name: "Top Shelf Premium",
-      number: "01",
+      number: "02",
       symbol: "✧",
       tagline: "Fleurs, bags, jars & sélections internationales",
       subs: [
-        { id: "bags-es", name: "Bags & pochettes 🇪🇸", note: "ESPAGNE", symbol: "✦" },
-        { id: "bags-ca-th", name: "Bags & pochettes 🇨🇦🇹🇭", note: "CANADA · THAÏLANDE", symbol: "◇" },
-        { id: "jars-us", name: "Jars & bags 🇺🇸", note: "ÉTATS-UNIS", symbol: "✧" },
+        {
+          id: "bags-es",
+          name: "Bags & pochettes 🇪🇸",
+          note: "ESPAGNE",
+          symbol: "✦",
+        },
+        {
+          id: "bags-ca-th",
+          name: "Bags & pochettes 🇨🇦🇹🇭",
+          note: "CANADA · THAÏLANDE",
+          symbol: "◇",
+        },
+        {
+          id: "jars-us",
+          name: "Jars & bags 🇺🇸",
+          note: "ÉTATS-UNIS",
+          symbol: "✧",
+        },
         { id: "coffee-nl", name: "Coffee 🇳🇱", note: "PAYS-BAS", symbol: "☼" },
       ],
     },
     {
       id: "hash-premium",
       name: "Hash Premium",
-      number: "02",
+      number: "03",
       symbol: "◆",
       tagline: "Collections, extractions & textures premium",
       subs: [
-        { id: "jaune-cremeux", name: "Jaune crémeux 🇲🇦", note: "MAROC", symbol: "✦" },
+        {
+          id: "jaune-cremeux",
+          name: "Jaune crémeux 🇲🇦",
+          note: "MAROC",
+          symbol: "✦",
+        },
         { id: "cali-mousse", name: "Cali mousse 🇺🇸", note: "USA", symbol: "◇" },
-        { id: "dry-filtered", name: "Dry / filtered 🇲🇦🇪🇸", note: "MAROC · ESPAGNE", symbol: "✧" },
-        { id: "frozen", name: "Frozen / Fresh Frozen 🇲🇦🇺🇸", note: "FROZEN", symbol: "❄" },
-        { id: "static-sift", name: "Static Sift / Double Static 🇲🇦🇺🇸", note: "STATIC", symbol: "✺" },
-        { id: "wpff-extraction", name: "WPFF / Extraction 🇺🇸🇹🇭🇳🇱", note: "EXTRACTION", symbol: "◈" },
+        {
+          id: "dry-filtered",
+          name: "Dry / filtered 🇲🇦🇪🇸",
+          note: "MAROC · ESPAGNE",
+          symbol: "✧",
+        },
+        {
+          id: "frozen",
+          name: "Frozen / Fresh Frozen 🇲🇦🇺🇸",
+          note: "FROZEN",
+          symbol: "❄",
+        },
+        {
+          id: "static-sift",
+          name: "Static Sift / Double Static 🇲🇦🇺🇸",
+          note: "STATIC",
+          symbol: "✺",
+        },
+        {
+          id: "wpff-extraction",
+          name: "WPFF / Extraction 🇺🇸🇹🇭🇳🇱",
+          note: "EXTRACTION",
+          symbol: "◈",
+        },
       ],
     },
   ];
-  const normalizeShopText = text => String(text ?? "").normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-  const shopGroupById = id => SHOP_GROUPS.find(g => g.id === id);
-  const shopSubById = (group, sub) => shopGroupById(group)?.subs.find(s => s.id === sub);
+  const normalizeShopText = (text) =>
+    String(text ?? "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+  const shopGroupById = (id) => SHOP_GROUPS.find((g) => g.id === id);
+  const shopSubById = (group, sub) =>
+    shopGroupById(group)?.subs.find((s) => s.id === sub);
 
   function categorizeProduct(raw, cat) {
     // Le champ explicite a toujours priorité sur la détection automatique.
-    const explicit = raw.sousCategorie ?? raw.sousCategorieId ?? raw.sous_categorie ?? raw.shopSubcategory ?? "";
+    const explicit =
+      raw.sousCategorie ??
+      raw.sousCategorieId ??
+      raw.sous_categorie ??
+      raw.shopSubcategory ??
+      "";
     const wanted = normalizeShopText(explicit);
     for (const group of SHOP_GROUPS) {
-      const sub = group.subs.find(s => wanted &&
-        (normalizeShopText(s.id) === wanted || normalizeShopText(s.name) === wanted));
+      const sub = group.subs.find(
+        (s) =>
+          wanted &&
+          (normalizeShopText(s.id) === wanted ||
+            normalizeShopText(s.name) === wanted),
+      );
       if (sub) return { shop_group: group.id, shop_sub: sub.id };
     }
-    const groupHint = normalizeShopText(raw.groupe ?? raw.collection ?? cat.groupe ?? cat.collection ?? cat.name ?? cat.id);
+    const groupHint = normalizeShopText(
+      raw.groupe ??
+        raw.collection ??
+        cat.groupe ??
+        cat.collection ??
+        cat.name ??
+        cat.id,
+    );
     const typeHint = normalizeShopText(raw.type ?? "");
-    const hash = /(hash|resine|static|frozen|dry|filtered|filtre|mousse|wpff|extract)/.test(groupHint + " " + typeHint);
+    const hash =
+      /(hash|resine|static|frozen|dry|filtered|filtre|mousse|wpff|extract)/.test(
+        groupHint + " " + typeHint,
+      );
     const group = hash ? "hash-premium" : "top-shelf";
     // Sources supplémentaires utiles pour les anciens articles sans champ sousCategorie.
-    const hint = normalizeShopText([raw.type, raw.subcategory, raw.farm, raw.name, raw.description].join(" "));
+    const hint = normalizeShopText(
+      [raw.type, raw.subcategory, raw.farm, raw.name, raw.description].join(
+        " ",
+      ),
+    );
     let sub = "";
     if (group === "hash-premium") {
-      if (/wpff|extraction|rosin|live rosin/.test(typeHint)) sub = "wpff-extraction";
+      if (/wpff|extraction|rosin|live rosin/.test(typeHint))
+        sub = "wpff-extraction";
       else if (/static|double static/.test(typeHint)) sub = "static-sift";
       else if (/frozen/.test(typeHint)) sub = "frozen";
       else if (/dry|filtr|120u|3x filtre/.test(typeHint)) sub = "dry-filtered";
@@ -744,7 +1075,11 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
       if (/coffee|holland|pays bas|amsterdam/.test(typeHint)) sub = "coffee-nl";
       else if (/espagn|espana|spain/.test(typeHint)) sub = "bags-es";
       else if (/canad|thailand|thai/.test(typeHint)) sub = "bags-ca-th";
-      else if (/(jar|bag|weed|fleur)/.test(typeHint) && /(california|san francisco|cali top shelf|usa|etats unis)/.test(hint)) sub = "jars-us";
+      else if (
+        /(jar|bag|weed|fleur)/.test(typeHint) &&
+        /(california|san francisco|cali top shelf|usa|etats unis)/.test(hint)
+      )
+        sub = "jars-us";
     }
     return { shop_group: group, shop_sub: sub || "a-classer" };
   }
@@ -827,7 +1162,9 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
         // Les premières fiches du code sont considérées comme les plus récentes.
         sourceIndex: products.length,
         dernierAjout: raw.dernierAjout === true || raw.nouveaute === true,
-        bestSellerVariant: String(raw.bestSellerVariant ?? raw.bestSeller ?? "").trim(),
+        bestSellerVariant: String(
+          raw.bestSellerVariant ?? raw.bestSeller ?? "",
+        ).trim(),
         stock:
           raw.stock === undefined || raw.stock === null || raw.stock === ""
             ? null
@@ -1007,7 +1344,11 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
     const fav = state.favorites.has(p.id),
       unavailable =
         p.stock !== null && p.stock !== undefined && Number(p.stock) <= 0;
-    const best = (p.variants || []).find(v => p.bestSellerVariant && normalizeShopText(v.label) === normalizeShopText(p.bestSellerVariant));
+    const best = (p.variants || []).find(
+      (v) =>
+        p.bestSellerVariant &&
+        normalizeShopText(v.label) === normalizeShopText(p.bestSellerVariant),
+    );
     return `<article class="product-card reveal"><div class="product-visual" data-product="${esc(p.id)}" role="button" tabindex="0" aria-label="Voir ${esc(p.name)}">${imgOrPlaceholder(p)}${p.badge ? `<span class="tag">${esc(p.badge)}</span>` : ""}<button class="fav-btn ${fav ? "liked" : ""}" data-like="${esc(p.id)}" aria-label="${fav ? "Retirer des" : "Ajouter aux"} favoris"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></button></div><div class="product-info"><div class="product-topline">${esc(p.subcategory || catById(p.category_id)?.name || "DIAMANT BLEU")}</div><h3>${esc(p.name)}</h3><div class="price">${fmt(fromPrice(p))} <small>à partir de</small></div>${best ? `<span class="db-bestseller-hint">★ Best-seller : ${esc(best.label)} · ${fmt(best.price)}</span>` : ""}<button class="btn btn-outline" data-product="${esc(p.id)}" ${unavailable ? "disabled" : ""}>${unavailable ? "Rupture de stock" : "Découvrir la pièce"}　→</button></div></article>`;
   }
   function empty(title, body) {
@@ -1024,17 +1365,31 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
   function newestProducts(items = products()) {
     // Pas de tri par date implicite : ajouter une fiche EN HAUT de sa catégorie
     // suffit à la placer avant les produits plus anciens.
-    return [...items].sort((a, b) => (a.sourceIndex ?? 0) - (b.sourceIndex ?? 0));
+    return [...items].sort(
+      (a, b) => (a.sourceIndex ?? 0) - (b.sourceIndex ?? 0),
+    );
   }
   function homeLatestProducts(all) {
-    const setting = state.region === "bretagne"
-      ? ACCUEIL.selectionDerniersAjoutsBretagne : ACCUEIL.selectionDerniersAjouts;
-    const matches = term => all.find(p => p.id === term || p.name === term || p.id.endsWith("::" + term));
+    const setting =
+      state.region === "bretagne"
+        ? ACCUEIL.selectionDerniersAjoutsBretagne
+        : ACCUEIL.selectionDerniersAjouts;
+    const matches = (term) =>
+      all.find(
+        (p) => p.id === term || p.name === term || p.id.endsWith("::" + term),
+      );
     const selection = [];
     const seen = new Set();
-    const add = p => { if (p && !seen.has(p.id)) { seen.add(p.id); selection.push(p); } };
-    setting.forEach(term => add(matches(String(term))));
-    newestProducts(all).filter(p => p.dernierAjout).forEach(add);
+    const add = (p) => {
+      if (p && !seen.has(p.id)) {
+        seen.add(p.id);
+        selection.push(p);
+      }
+    };
+    setting.forEach((term) => add(matches(String(term))));
+    newestProducts(all)
+      .filter((p) => p.dernierAjout)
+      .forEach(add);
     // Compléter strictement par l'ordre du fichier : le premier produit
     // de chaque catégorie reste toujours le plus récent dans sa famille.
     newestProducts(all).forEach(add);
@@ -1055,25 +1410,51 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
     try {
       const url = `${REVIEW_API_URL}?region=${encodeURIComponent(currentRegion)}&v=${Date.now()}`;
       const response = await fetch(url, { cache: "no-store", mode: "cors" });
-      if (!response.ok) throw new Error(`Avis indisponibles (${response.status})`);
+      if (!response.ok)
+        throw new Error(`Avis indisponibles (${response.status})`);
       const json = await response.json();
-      if (!Array.isArray(json.reviews)) throw new Error("Format des avis invalide");
-      if (requestId !== reviewsFetchGeneration || currentRegion !== state.region) return;
+      if (!Array.isArray(json.reviews))
+        throw new Error("Format des avis invalide");
+      if (
+        requestId !== reviewsFetchGeneration ||
+        currentRegion !== state.region
+      )
+        return;
       // L'API retourne les plus récents EN PREMIER.
-      state.approvedReviews = json.reviews.filter(r => r && r.region === currentRegion &&
-        (r.target === "general" || r.target === "product") && Number.isInteger(r.rating) &&
-        r.rating >= 1 && r.rating <= 5 && typeof r.text === "string").slice(0, 500);
+      state.approvedReviews = json.reviews
+        .filter(
+          (r) =>
+            r &&
+            r.region === currentRegion &&
+            (r.target === "general" || r.target === "product") &&
+            Number.isInteger(r.rating) &&
+            r.rating >= 1 &&
+            r.rating <= 5 &&
+            typeof r.text === "string",
+        )
+        .slice(0, 500);
     } catch (error) {
-      if (requestId !== reviewsFetchGeneration || currentRegion !== state.region) return;
-      console.info("Avis publics temporairement indisponibles :", error.message);
+      if (
+        requestId !== reviewsFetchGeneration ||
+        currentRegion !== state.region
+      )
+        return;
+      console.info(
+        "Avis publics temporairement indisponibles :",
+        error.message,
+      );
       state.approvedReviews = [];
     }
     if (["reviews", "home", "info"].includes(state.route)) render();
-    if ($("#product-dialog")?.open && state.activeProduct) renderProductDialog();
+    if ($("#product-dialog")?.open && state.activeProduct)
+      renderProductDialog();
   }
   function reviewsPreview(target, productId) {
-    return (state.approvedReviews || []).filter(r => r.target === target &&
-      (target === "general" || r.product_id === productId));
+    return (state.approvedReviews || []).filter(
+      (r) =>
+        r.target === target &&
+        (target === "general" || r.product_id === productId),
+    );
   }
   function renderReviewCard(r) {
     const rating = Math.max(1, Math.min(5, Number(r.rating) || 1));
@@ -1088,24 +1469,95 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
   }
   function renderNoelSection() {
     if (!NOEL.actif) return "";
-    const product = products().find(p => NOEL.idProduit && (p.id === NOEL.idProduit || p.name === NOEL.idProduit));
+    const product = products().find(
+      (p) =>
+        NOEL.idProduit &&
+        (p.id === NOEL.idProduit || p.name === NOEL.idProduit),
+    );
     const count = Math.max(0, Math.min(30, Number(NOEL.calendrierJours) || 30));
-    const chocolates = Math.max(0, Math.min(count, Number(NOEL.joursChocolat) || 15));
+    const chocolates = Math.max(
+      0,
+      Math.min(count, Number(NOEL.joursChocolat) || 15),
+    );
     const img = safeUrl(NOEL.image);
-    return `<section class="db-noel-section ${img ? "has-image" : "no-image"} reveal" aria-label="Collection des fêtes"><div class="db-noel-content">
-      <span class="db-noel-eyebrow">❄ ÉDITION DE NOËL · DIAMANT BLEU ❄</span>
-      <h2>${esc(NOEL.titre)}</h2><p>${esc(NOEL.sousTitre)}</p>
-      <div class="db-noel-highlights"><span>🎁 Calendrier surprise</span><span>☕ Tasse</span><span>🔥 Clipper</span></div>
-      <p class="db-noel-legend">Un calendrier de <b>${count} cases</b> : ${chocolates} jours chocolat 🍫 et ${count - chocolates} jours surprise produit 🎁.</p>
-      <details class="db-noel-calendar"><summary>Découvrir les ${count} cases　⌄</summary><div class="db-noel-doors">${Array.from({ length: count }, (_, i) => `<button type="button" class="db-noel-door ${state.noelOpened.has(i + 1) ? "is-open" : ""}" data-noel-door="${i + 1}" data-noel-kind="${i % 2 === 0 ? "choco" : "produit"}" aria-pressed="${state.noelOpened.has(i + 1)}" aria-label="Ouvrir la case ${i + 1}">${state.noelOpened.has(i + 1) ? (i % 2 === 0 ? "🍫" : "🎁") : i + 1}</button>`).join("")}</div><small>Les contenus précis restent des surprises et ne sont pas annoncés ici.</small></details>
-      ${product ? `<button type="button" class="btn btn-gold" data-product="${esc(product.id)}">DÉCOUVRIR LE PACK →</button>` : '<span class="db-noel-coming">La fiche du pack et son tarif seront ajoutés prochainement.</span>'}
-      </div>${img ? `<div class="db-noel-media"><img src="${esc(img)}" alt="Coffret de Noël Diamant Bleu" loading="lazy" onerror="this.closest('.db-noel-media').style.display='none'"></div>` : ""}</section>`;
+    // Illustration intégrée, aucun nouveau fichier à ajouter sur GitHub.
+    const calendarMini = Array.from(
+      { length: count },
+      (_, i) => `<span>${String(i + 1).padStart(2, "0")}</span>`,
+    ).join("");
+    const art = img
+      ? `<div class="db-gift-photo"><img src="Calend.jpg" alt="Coffret des fêtes Diamant Bleu" loading="lazy"></div>`
+      : `<div class="db-gift-art" aria-hidden="true"><div class="db-gift-aura"></div><span class="db-gift-twinkle twinkle-a">✧</span><span class="db-gift-twinkle twinkle-b">✦</span><span class="db-gift-twinkle twinkle-c">✧</span><div class="db-gift-calendar-art"><div class="db-gift-calendar-top"><span>✦ DIAMANT BLEU</span><b>ÉDITION NOËL</b></div><div class="db-gift-calendar-mini">${calendarMini}</div><span class="db-gift-calendar-foot">30 ATTENTIONS · 1 COFFRET</span></div><div class="db-gift-accessories"><span class="db-gift-accessory">☕ <small>TASSE</small></span><span class="db-gift-accessory">✦ <small>CLIPPER</small></span></div></div>`;
+    const offerLabel = NOEL.offert ? "PACK CADEAU OFFERT" : "COFFRET DES FÊTES";
+    return `<section id="db-noel-offer" class="db-noel-section reveal" aria-label="${offerLabel}">
+      <div class="db-noel-content">
+        <div class="db-noel-topline"><span class="db-noel-eyebrow">✧ LA SÉLECTION DE NOËL · DIAMANT BLEU</span>${NOEL.offert ? '<span class="db-gift-offered">✦ OFFERT</span>' : ""}</div>
+        <div class="db-noel-title-wrap"><span class="db-noel-kicker">UN NOËL SIGNÉ DIAMANT BLEU</span><h2>${esc(NOEL.titre)}</h2><p class="db-noel-slogan">Un cadeau qui ne ressemble à aucun autre.</p></div>
+        <p class="db-noel-lead">Un coffret à découvrir pour les fêtes : un calendrier de <strong>${count} cases</strong>, accompagné d’une <strong>tasse</strong> et d’un <strong>Clipper</strong>.</p>
+        <div class="db-gift-contents" aria-label="Contenu du coffret"><div><span>✧</span><b>${count} cases</b><small>CALENDRIER</small></div><div><span>🍫</span><b>${chocolates} jours</b><small>CHOCOLAT</small></div><div><span>✦</span><b>${count - chocolates} jours</b><small>SURPRISE PRODUIT</small></div></div>
+        <div class="db-noel-actions">${product ? `<button type="button" class="btn db-noel-cta" data-product="${esc(product.id)}">DÉCOUVRIR LE PACK <span aria-hidden="true">↗</span></button>` : `<button type="button" class="btn db-noel-cta" data-noel-calendar>VOIR LES 30 CASES <span aria-hidden="true">↗</span></button>`}<span class="db-gift-small-print">${NOEL.offert ? "Cadeau proposé pour les fêtes · modalités et disponibilité à confirmer auprès de la boutique." : "Édition spéciale des fêtes."}</span></div>
+        <details class="db-noel-calendar" id="db-noel-calendar"><summary>Explorer le calendrier des ${count} cases <span aria-hidden="true">⌄</span></summary><div class="db-noel-doors">${Array.from({ length: count }, (_, i) => `<button type="button" class="db-noel-door ${state.noelOpened.has(i + 1) ? "is-open" : ""}" data-noel-door="${i + 1}" data-noel-kind="${i % 2 === 0 ? "choco" : "produit"}" aria-pressed="${state.noelOpened.has(i + 1)}" aria-label="Ouvrir la case ${i + 1}">${state.noelOpened.has(i + 1) ? (i % 2 === 0 ? "🍫" : "🎁") : i + 1}</button>`).join("")}</div><small>Aperçu symbolique des ${count} surprises : ${chocolates} chocolat et ${count - chocolates} produit. Le contenu exact de chaque case reste une surprise.</small></details>
+      </div>
+      <div class="db-noel-visual">${art}<span class="db-noel-visual-caption">LA MAGIE DES FÊTES, VERSION DIAMANT BLEU</span></div>
+    </section>`;
   }
+
+  // Notification événementielle : uniquement après le choix de région et la fin du chargement.
+  const noelNotifShown = new Set();
+  function closeNoelNotification() {
+    const dialog = $("#db-noel-notification");
+    if (dialog?.open) dialog.close();
+  }
+  function maybeShowNoelNotification() {
+    if (
+      !NOEL.actif ||
+      !NOEL.notification ||
+      !state.region ||
+      state.loading ||
+      state.error
+    )
+      return;
+    const region = state.region;
+    const key = `db_noel_2026_seen_${region}`;
+    if (noelNotifShown.has(key)) return;
+    try {
+      if (sessionStorage.getItem(key) === "1") return;
+    } catch {}
+    setTimeout(
+      () => {
+        if (
+          state.region !== region ||
+          state.route !== "home" ||
+          introInProgress
+        )
+          return;
+        const dialog = $("#db-noel-notification");
+        if (!dialog || dialog.open) return;
+        noelNotifShown.add(key);
+        try {
+          sessionStorage.setItem(key, "1");
+        } catch {}
+        const detail = $("#db-noel-pop-detail");
+        if (detail)
+          detail.textContent = `${NOEL.calendrierJours} cases · ${NOEL.joursChocolat} jours chocolat · ${Math.max(0, NOEL.calendrierJours - NOEL.joursChocolat)} jours surprise produit`;
+        const label = $("#db-noel-pop-offer");
+        if (label)
+          label.textContent = NOEL.offert
+            ? "✦ PACK CADEAU OFFERT"
+            : "✦ COFFRET DES FÊTES";
+        dialog.showModal();
+      },
+      reduceMotion() ? 200 : 900,
+    );
+  }
+
   function openReviewDialog(product = null) {
     const dialog = $("#review-dialog");
     if (!dialog || !state.region) return;
     if ($("#product-dialog")?.open) $("#product-dialog").close();
-    $("#review-target-label").textContent = product ? `Produit : ${product.name}` : "Avis général sur la boutique";
+    $("#review-target-label").textContent = product
+      ? `Produit : ${product.name}`
+      : "Avis général sur la boutique";
     $("#review-target-id").value = product?.id || "";
     $("#review-form").reset();
     $("#review-warning").hidden = true;
@@ -1119,21 +1571,41 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
     const rating = Number(form.elements.rating.value);
     const text = form.elements.review.value.trim();
     const productId = form.elements.product_id.value;
-    if (nickname.length < 2 || nickname.length > 35 || text.length < 15 || text.length > 650 || !Number.isInteger(rating) || rating < 1 || rating > 5) {
-      $("#review-warning").textContent = "Merci de compléter un pseudo, une note et un texte d’au moins 15 caractères.";
+    if (
+      nickname.length < 2 ||
+      nickname.length > 35 ||
+      text.length < 15 ||
+      text.length > 650 ||
+      !Number.isInteger(rating) ||
+      rating < 1 ||
+      rating > 5
+    ) {
+      $("#review-warning").textContent =
+        "Merci de compléter un pseudo, une note et un texte d’au moins 15 caractères.";
       $("#review-warning").hidden = false;
       return;
     }
     if (productId && !productById(productId)) return;
     // WebApp.sendData est réservé aux Mini Apps ouvertes via le clavier du bot.
-    if (typeof tg?.sendData !== "function" || new URLSearchParams(location.search).get("via") !== "keyboard") {
-      $("#review-warning").textContent = "Pour envoyer ton avis, ouvre Diamant Bleu avec le bouton 💎 du clavier dans le bot Telegram (pas depuis un lien navigateur).";
+    if (
+      typeof tg?.sendData !== "function" ||
+      new URLSearchParams(location.search).get("via") !== "keyboard"
+    ) {
+      $("#review-warning").textContent =
+        "Pour envoyer ton avis, ouvre Diamant Bleu avec le bouton 💎 du clavier dans le bot Telegram (pas depuis un lien navigateur).";
       $("#review-warning").hidden = false;
       return;
     }
-    const payload = JSON.stringify({ kind: "diamant_bleu_review", version: 1,
-      region: state.region, target: productId ? "product" : "general",
-      product_id: productId, nickname, rating, text });
+    const payload = JSON.stringify({
+      kind: "diamant_bleu_review",
+      version: 1,
+      region: state.region,
+      target: productId ? "product" : "general",
+      product_id: productId,
+      nickname,
+      rating,
+      text,
+    });
     if (new TextEncoder().encode(payload).length > 4096) {
       $("#review-warning").textContent = "Avis trop long pour Telegram.";
       $("#review-warning").hidden = false;
@@ -1142,7 +1614,8 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
     try {
       tg.sendData(payload); // l'application Telegram se ferme après cet envoi
     } catch {
-      $("#review-warning").textContent = "Impossible d'envoyer l'avis. Réouvre la Mini App depuis le bot Telegram.";
+      $("#review-warning").textContent =
+        "Impossible d'envoyer l'avis. Réouvre la Mini App depuis le bot Telegram.";
       $("#review-warning").hidden = false;
     }
   }
@@ -1150,13 +1623,17 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
   function renderHome() {
     const all = products();
     const latest = homeLatestProducts(all);
-    const grouped = SHOP_GROUPS.map(g => {
-      const collection = newestProducts(all.filter(p => p.shop_group === g.id));
-      const availableSubs = visibleShopSubs(g).filter(s => collection.some(p => p.shop_sub === s.id));
+    const grouped = SHOP_GROUPS.map((g) => {
+      const collection = newestProducts(
+        all.filter((p) => p.shop_group === g.id),
+      );
+      const availableSubs = visibleShopSubs(g).filter((s) =>
+        collection.some((p) => p.shop_sub === s.id),
+      );
       return `<section class="db-home-family reveal" aria-label="${esc(g.name)}">
-        <header class="db-home-family-header"><div><span class="eyebrow">COLLECTION ${esc(g.number)} · ${collection.length} RÉFÉRENCE${collection.length>1?'S':''}</span>
+        <header class="db-home-family-header"><div><span class="eyebrow">COLLECTION ${esc(g.number)} · ${collection.length} RÉFÉRENCE${collection.length > 1 ? "S" : ""}</span>
         <h3>${esc(g.name)}</h3></div><button class="db-inline-link" type="button" data-shop-group="${g.id}">EXPLORER ↗</button></header>
-        ${availableSubs.length ? `<div class="db-home-mini-subs">${availableSubs.map(s=>`<button type="button" data-shop-parent="${g.id}" data-shop-subcat="${s.id}">${esc(s.name)} <b>${countShop(g.id,s.id)}</b></button>`).join("")}</div>` : `<p class="db-home-soon">Collection en préparation · À découvrir prochainement</p>`}
+        ${availableSubs.length ? `<div class="db-home-mini-subs">${availableSubs.map((s) => `<button type="button" data-shop-parent="${g.id}" data-shop-subcat="${s.id}">${esc(s.name)} <b>${countShop(g.id, s.id)}</b></button>`).join("")}</div>` : `<p class="db-home-soon">Collection en préparation · À découvrir prochainement</p>`}
         ${collection.length ? `<div class="products-grid db-home-family-products">${collection.slice(0, 4).map(productCard).join("")}</div>` : ""}
       </section>`;
     }).join("");
@@ -1188,13 +1665,24 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
   // Aucun produit n'est mélangé avec une autre famille dans le Shop.
   function visibleShopSubs(group) {
     const base = [...group.subs];
-    if (products().some(p => p.shop_group === group.id && p.shop_sub === "a-classer")) {
-      base.push({ id: "a-classer", name: "Autres références à classer", note: "À RANGER DANS SCRIPT.JS", symbol: "◇" });
+    if (
+      products().some(
+        (p) => p.shop_group === group.id && p.shop_sub === "a-classer",
+      )
+    ) {
+      base.push({
+        id: "a-classer",
+        name: "Autres références à classer",
+        note: "À RANGER DANS SCRIPT.JS",
+        symbol: "◇",
+      });
     }
     return base;
   }
-  function countShop(groupId, subId="") {
-    return products().filter(p => p.shop_group === groupId && (!subId || p.shop_sub === subId)).length;
+  function countShop(groupId, subId = "") {
+    return products().filter(
+      (p) => p.shop_group === groupId && (!subId || p.shop_sub === subId),
+    ).length;
   }
   function renderShopGroupCard(g) {
     const selected = state.shopGroup === g.id;
@@ -1203,38 +1691,53 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
       <span aria-hidden="true" class="db-tab-gem">${g.symbol}</span><span>${esc(g.name)}</span><b>${count}</b></button>`;
   }
   function renderShopSection(g) {
-    const subs = visibleShopSubs(g).filter(s => countShop(g.id, s.id) > 0);
+    const subs = visibleShopSubs(g).filter((s) => countShop(g.id, s.id) > 0);
     if (!subs.length) return "";
     return `<section class="db-fast-subsection" data-shop-section="${g.id}" aria-label="${esc(g.name)}">
       <div class="db-fast-subhead"><strong>${esc(g.name)}</strong><span>${countShop(g.id)} pièces</span></div>
-      <div class="db-fast-sub-list">${subs.map(s => {
-        const active = state.shopGroup === g.id && state.shopSubcat === s.id;
-        return `<button class="db-fast-subchip ${active ? "active" : ""}" type="button" data-shop-subcat="${s.id}" data-shop-parent="${g.id}" aria-pressed="${active}">
-          <span>${esc(s.name)}</span><b>${countShop(g.id,s.id)}</b><span aria-hidden="true">↗</span></button>`;
-      }).join("")}</div></section>`;
+      <div class="db-fast-sub-list">${subs
+        .map((s) => {
+          const active = state.shopGroup === g.id && state.shopSubcat === s.id;
+          return `<button class="db-fast-subchip ${active ? "active" : ""}" type="button" data-shop-subcat="${s.id}" data-shop-parent="${g.id}" aria-pressed="${active}">
+          <span>${esc(s.name)}</span><b>${countShop(g.id, s.id)}</b><span aria-hidden="true">↗</span></button>`;
+        })
+        .join("")}</div></section>`;
   }
   function renderEmptyShopCategories(groups = SHOP_GROUPS) {
-    const empty = groups.flatMap(g => visibleShopSubs(g).filter(s => countShop(g.id,s.id) === 0).map(s => ({g,s})));
+    const empty = groups.flatMap((g) =>
+      visibleShopSubs(g)
+        .filter((s) => countShop(g.id, s.id) === 0)
+        .map((s) => ({ g, s })),
+    );
     if (!empty.length) return "";
-    return `<details class="db-empty-drawer"><summary>✦ ${empty.length} sous-catégorie${empty.length>1?'s':''} en préparation <span>Afficher ↕</span></summary>
-      <div class="db-empty-pills">${empty.map(({g,s}) => `<button type="button" data-shop-parent="${g.id}" data-shop-subcat="${s.id}"><small>${esc(g.name)}</small>${esc(s.name)} <span>À venir</span></button>`).join("")}</div></details>`;
+    return `<details class="db-empty-drawer"><summary>✦ ${empty.length} sous-catégorie${empty.length > 1 ? "s" : ""} en préparation <span>Afficher ↕</span></summary>
+      <div class="db-empty-pills">${empty.map(({ g, s }) => `<button type="button" data-shop-parent="${g.id}" data-shop-subcat="${s.id}"><small>${esc(g.name)}</small>${esc(s.name)} <span>À venir</span></button>`).join("")}</div></details>`;
   }
 
   function filteredProducts() {
     const q = normalizeShopText(state.query);
-    let list = products().filter(p => {
+    let list = products().filter((p) => {
       if (state.shopGroup && p.shop_group !== state.shopGroup) return false;
       if (state.shopSubcat && p.shop_sub !== state.shopSubcat) return false;
-      if (state.farm !== "all" && String(p.farm_id) !== state.farm) return false;
+      if (state.farm !== "all" && String(p.farm_id) !== state.farm)
+        return false;
       if (!q) return true;
       const g = shopGroupById(p.shop_group);
       const sub = shopSubById(p.shop_group, p.shop_sub);
-      return normalizeShopText([p.name,p.farm,p.subcategory,p.description,g?.name,sub?.name].join(" ")).includes(q);
+      return normalizeShopText(
+        [p.name, p.farm, p.subcategory, p.description, g?.name, sub?.name].join(
+          " ",
+        ),
+      ).includes(q);
     });
-    if (state.sort === "price_up") list.sort((a,b) => fromPrice(a) - fromPrice(b));
-    else if (state.sort === "price_down") list.sort((a,b) => fromPrice(b) - fromPrice(a));
-    else if (state.sort === "az") list.sort((a,b) => a.name.localeCompare(b.name,"fr"));
-    else if (state.sort === "featured") list.sort((a,b) => Number(b.featured) - Number(a.featured));
+    if (state.sort === "price_up")
+      list.sort((a, b) => fromPrice(a) - fromPrice(b));
+    else if (state.sort === "price_down")
+      list.sort((a, b) => fromPrice(b) - fromPrice(a));
+    else if (state.sort === "az")
+      list.sort((a, b) => a.name.localeCompare(b.name, "fr"));
+    else if (state.sort === "featured")
+      list.sort((a, b) => Number(b.featured) - Number(a.featured));
     else list = newestProducts(list);
     return list;
   }
@@ -1242,18 +1745,21 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
     const farmMap = new Map();
     for (const p of list) {
       if (!p.farm_id || p.farm_id === "direct") continue;
-      if (!farmMap.has(String(p.farm_id))) farmMap.set(String(p.farm_id), p.farm || p.farm_id);
+      if (!farmMap.has(String(p.farm_id)))
+        farmMap.set(String(p.farm_id), p.farm || p.farm_id);
     }
     if (!farmMap.size) return "";
     return `<div class="db-farm-panel"><span class="db-filter-label">AFFINER PAR FARM</span><div class="db-farm-tabs">
        <button data-farm="all" class="db-farm-chip ${state.farm === "all" ? "active" : ""}">Toutes les farms</button>
-       ${[...farmMap].map(([id,name]) => `<button data-farm="${esc(id)}" class="db-farm-chip ${state.farm === id ? "active" : ""}">${esc(name)}</button>`).join("")}
+       ${[...farmMap].map(([id, name]) => `<button data-farm="${esc(id)}" class="db-farm-chip ${state.farm === id ? "active" : ""}">${esc(name)}</button>`).join("")}
     </div></div>`;
   }
   function renderShop() {
     const all = products();
-    const groupsWithItems = SHOP_GROUPS.filter(g => countShop(g.id) > 0);
-    const shownGroups = state.shopGroup ? SHOP_GROUPS.filter(g=>g.id === state.shopGroup) : groupsWithItems;
+    const groupsWithItems = SHOP_GROUPS.filter((g) => countShop(g.id) > 0);
+    const shownGroups = state.shopGroup
+      ? SHOP_GROUPS.filter((g) => g.id === state.shopGroup)
+      : groupsWithItems;
     return `<div class="container db-shop db-shop-fast">
       <header class="db-shop-intro db-intro-small"><div class="eyebrow">DIAMANT BLEU / ${esc(REGIONS[state.region]?.name || "COLLECTIONS")}</div>
       <h1 class="page-title">La <em>boutique</em></h1><p>Les produits d'abord, les catégories pour affiner.</p></header>
@@ -1261,7 +1767,7 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
         <button class="db-fast-tab ${!state.shopGroup ? "active" : ""}" type="button" data-shop-reset aria-pressed="${!state.shopGroup}"><span class="db-tab-gem" aria-hidden="true">✦</span><span>Tout voir</span><b>${all.length}</b></button>
         ${SHOP_GROUPS.map(renderShopGroupCard).join("")}</nav>
       <div class="db-fast-categories">${shownGroups.map(renderShopSection).join("")}</div>
-      ${renderEmptyShopCategories(state.shopGroup ? SHOP_GROUPS.filter(g=>g.id===state.shopGroup) : SHOP_GROUPS)}
+      ${renderEmptyShopCategories(state.shopGroup ? SHOP_GROUPS.filter((g) => g.id === state.shopGroup) : SHOP_GROUPS)}
       <div class="db-shop-tools db-tools-fast"><div class="shop-toolbar">
         <div class="search-field"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
           <input id="shop-search" type="search" autocomplete="off" placeholder="Rechercher une pièce, une farm…" value="${esc(state.query)}" aria-label="Rechercher un produit"></div>
@@ -1280,7 +1786,11 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
     if (!el) return;
     const all = filteredProducts();
     const group = shopGroupById(state.shopGroup);
-    const sub = shopSubById(state.shopGroup, state.shopSubcat) || (state.shopSubcat === "a-classer" ? {name:"Autres références à classer"}:null);
+    const sub =
+      shopSubById(state.shopGroup, state.shopSubcat) ||
+      (state.shopSubcat === "a-classer"
+        ? { name: "Autres références à classer" }
+        : null);
     const heading = sub?.name || group?.name || "Les pièces disponibles";
     if (!all.length) {
       el.innerHTML = `<header class="db-fast-heading db-result-spotlight"><div><span class="eyebrow">VOTRE SÉLECTION</span><h2>${esc(heading)}</h2></div></header>
@@ -1288,22 +1798,27 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
       return;
     }
     if (sub) {
-      const base = products().filter(p => p.shop_group === state.shopGroup && p.shop_sub === state.shopSubcat);
-      el.innerHTML = `<header class="db-fast-heading db-result-spotlight"><div><span class="eyebrow">${esc(group?.name || "COLLECTION")}</span><h2>${esc(heading)}</h2><p>${all.length} pièce${all.length>1?'s':''}</p></div><button class="db-inline-link" type="button" data-shop-reset>TOUT VOIR ↗</button></header>
+      const base = products().filter(
+        (p) =>
+          p.shop_group === state.shopGroup && p.shop_sub === state.shopSubcat,
+      );
+      el.innerHTML = `<header class="db-fast-heading db-result-spotlight"><div><span class="eyebrow">${esc(group?.name || "COLLECTION")}</span><h2>${esc(heading)}</h2><p>${all.length} pièce${all.length > 1 ? "s" : ""}</p></div><button class="db-inline-link" type="button" data-shop-reset>TOUT VOIR ↗</button></header>
         ${shopFarmFilter(base)}<div class="products-grid">${all.map(productCard).join("")}</div>`;
     } else {
       const blocks = [];
       for (const g of SHOP_GROUPS) {
         if (group && group.id !== g.id) continue;
         for (const s of visibleShopSubs(g)) {
-          const portion = all.filter(p => p.shop_group===g.id && p.shop_sub===s.id);
+          const portion = all.filter(
+            (p) => p.shop_group === g.id && p.shop_sub === s.id,
+          );
           if (!portion.length) continue;
-          blocks.push(`<section class="db-product-lane"><header class="db-product-lane-header"><div><span class="eyebrow">${esc(g.name)} · ${portion.length} pièce${portion.length>1?'s':''}</span><h3>${esc(s.name)}</h3></div>
+          blocks.push(`<section class="db-product-lane"><header class="db-product-lane-header"><div><span class="eyebrow">${esc(g.name)} · ${portion.length} pièce${portion.length > 1 ? "s" : ""}</span><h3>${esc(s.name)}</h3></div>
              <button type="button" class="db-inline-link" data-shop-parent="${g.id}" data-shop-subcat="${s.id}">VOIR ↗</button></header>
              <div class="products-grid">${portion.map(productCard).join("")}</div></section>`);
         }
       }
-      el.innerHTML = `<div class="db-results-summary"><span>✦ ${all.length} pièce${all.length>1?'s':''} disponible${all.length>1?'s':''}</span><small>Par collection · sans mélange</small></div>${blocks.join("")}`;
+      el.innerHTML = `<div class="db-results-summary"><span>✦ ${all.length} pièce${all.length > 1 ? "s" : ""} disponible${all.length > 1 ? "s" : ""}</span><small>Par collection · sans mélange</small></div>${blocks.join("")}`;
     }
     revealCards();
   }
@@ -1364,15 +1879,51 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
   function contactButtons() {
     const s = state.catalog.settings || {};
     const networks = [
-      { name: "WhatsApp", key: "contact_whatsapp", icon: "💬", detail: "Écrivez directement à notre équipe", action: "OUVRIR WHATSAPP", tone: "whatsapp" },
-      { name: "Telegram", key: "contact_telegram", icon: "✈️", detail: "Retrouvez notre canal ou notre contact", action: "OUVRIR TELEGRAM", tone: "telegram" },
-      { name: "Instagram", key: "contact_instagram", icon: "📸", detail: "Photos et actualités de la Maison", action: "VOIR INSTAGRAM", tone: "instagram" },
-      { name: "Signal", key: "contact_signal", icon: "🔒", detail: "Notre contact sur Signal", action: "OUVRIR SIGNAL", tone: "signal" },
-      { name: "Snapchat", key: "contact_snapchat", icon: "👻", detail: "Suivez nos nouveautés sur Snapchat", action: "VOIR SNAPCHAT", tone: "snapchat" },
+      {
+        name: "WhatsApp",
+        key: "contact_whatsapp",
+        icon: "💬",
+        detail: "Écrivez directement à notre équipe",
+        action: "OUVRIR WHATSAPP",
+        tone: "whatsapp",
+      },
+      {
+        name: "Telegram",
+        key: "contact_telegram",
+        icon: "✈️",
+        detail: "Retrouvez notre canal ou notre contact",
+        action: "OUVRIR TELEGRAM",
+        tone: "telegram",
+      },
+      {
+        name: "Instagram",
+        key: "contact_instagram",
+        icon: "📸",
+        detail: "Photos et actualités de la Maison",
+        action: "VOIR INSTAGRAM",
+        tone: "instagram",
+      },
+      {
+        name: "Signal",
+        key: "contact_signal",
+        icon: "🔒",
+        detail: "Notre contact sur Signal",
+        action: "OUVRIR SIGNAL",
+        tone: "signal",
+      },
+      {
+        name: "Snapchat",
+        key: "contact_snapchat",
+        icon: "👻",
+        detail: "Suivez nos nouveautés sur Snapchat",
+        action: "VOIR SNAPCHAT",
+        tone: "snapchat",
+      },
     ];
     // Les vrais liens d'abord : tous les réseaux restent identifiables,
     // mais une carte sans adresse ne se présente jamais comme cliquable.
-    return networks.map(network => ({ ...network, href: safeUrl(s[network.key] || "") }))
+    return networks
+      .map((network) => ({ ...network, href: safeUrl(s[network.key] || "") }))
       .sort((a, b) => Number(Boolean(b.href)) - Number(Boolean(a.href)))
       .map(({ name, icon, detail, action, tone, href }) => {
         const body = `<span class="db-social-icon" aria-hidden="true">${icon}</span>
@@ -1381,16 +1932,21 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
         return href
           ? `<a class="db-social-card db-social-${tone} is-linked reveal" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${name} : ouvrir le lien externe">${body}</a>`
           : `<div class="db-social-card db-social-${tone} is-pending reveal" aria-label="${name} : lien pas encore disponible">${body}</div>`;
-      }).join("");
+      })
+      .join("");
   }
   function renderInfo() {
     const s = state.catalog.settings || {};
     const general = reviewsPreview("general", "");
     const reviewCount = general.length;
-    const avg = reviewCount ? (general.reduce((sum, review) => sum + Number(review.rating || 0), 0) / reviewCount) : null;
+    const avg = reviewCount
+      ? general.reduce((sum, review) => sum + Number(review.rating || 0), 0) /
+        reviewCount
+      : null;
     const latest = general[0];
     const regionName = REGIONS[state.region]?.name || "DIAMANT BLEU";
-    const countLabel = reviewCount === 1 ? "avis général publié" : "avis généraux publiés";
+    const countLabel =
+      reviewCount === 1 ? "avis général publié" : "avis généraux publiés";
     return `<div class="container db-info-prestige">
       <section class="db-info-reviews-hero reveal" aria-label="Avis clients — accès rapide">
         <div class="db-info-review-intro">
@@ -1445,7 +2001,15 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
   }
   function navigate(route) {
     if (
-      !["home", "shop", "favorites", "cart", "checkout", "info", "reviews"].includes(route)
+      ![
+        "home",
+        "shop",
+        "favorites",
+        "cart",
+        "checkout",
+        "info",
+        "reviews",
+      ].includes(route)
     )
       route = "home";
     state.route = route;
@@ -1654,7 +2218,7 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
         : "";
     $("#dialog-content").innerHTML = `<div class="modal-wrap luxe-modal">
       <div class="modal-gallery"><div class="gallery-stage"><button class="close-dialog" type="button" data-close="product" aria-label="Fermer la fiche">✕</button>${gallery}${medias.length ? `<span class="gallery-index">${String(state.galleryIndex + 1).padStart(2, "0")} <i>/</i> ${String(medias.length).padStart(2, "0")}</span>` : ""}${medias.length > 1 ? `<div class="gallery-arrows"><button type="button" data-gallery="-1" aria-label="Média précédent">‹</button><button type="button" data-gallery="1" aria-label="Média suivant">›</button></div>` : ""}</div>${thumbs}</div>
-      <div class="modal-details"><div class="modal-eyebrow">✦ &nbsp; DIAMANT BLEU · ${esc(REGIONS[state.region]?.name || "")}</div><span class="eyebrow">${esc(p.subcategory || catById(p.category_id)?.name || "COLLECTION")}</span><h2>${esc(p.name)}</h2><div class="modal-price-row"><span class="price" id="modal-price">${fmt(v?.price)}</span>${p.badge ? `<span class="modal-badge">✦ ${esc(p.badge)}</span>` : ""}</div><div class="description-wrap">${description}</div><div class="section-divider"></div><div class="eyebrow">CHOISIR UNE VARIANTE</div><div class="variant-grid">${(p.variants || []).map((option, i) => `<button class="variant ${i === state.activeVariant ? "active" : ""}" type="button" data-choice="${i}" aria-pressed="${i === state.activeVariant}">${esc(option.label)}${bestSellerText && normalizeShopText(option.label) === normalizeShopText(bestSellerText) ? '<span class="db-variant-best">★ BEST-SELLER</span>' : ""}<b>${fmt(option.price)}</b></button>`).join("")}</div><div class="eyebrow">QUANTITÉ</div><div class="qty-controls" style="margin-top:12px"><button type="button" data-modal-qty="-1" aria-label="Réduire la quantité">−</button><strong id="modal-quantity">${state.quantity}</strong><button type="button" data-modal-qty="1" aria-label="Augmenter la quantité">+</button><span class="muted" style="font-size:11px">${unavailable ? "Rupture de stock" : p.stock == null ? "Disponible" : `${p.stock} disponible(s)`}</span></div><div class="modal-buy"><button class="btn btn-gold" id="modal-add" type="button" ${unavailable ? "disabled" : ""}>AJOUTER AU PANIER · ${fmt(money(v?.price) * state.quantity)}</button></div><section class="db-product-reviews"><div class="db-product-review-head"><strong>⭐ Avis sur cette pièce (${productReviews.length})</strong><button type="button" class="db-inline-link" data-review-product="${esc(p.id)}">DONNER UN AVIS ↗</button></div>${productReviews.length ? productReviews.slice(0, 3).map(renderReviewCard).join("") : '<small>Aucun avis publié pour le moment.</small>'}</section><small class="modal-fineprint">✦ &nbsp; Le détail fait la différence.</small></div></div>`;
+      <div class="modal-details"><div class="modal-eyebrow">✦ &nbsp; DIAMANT BLEU · ${esc(REGIONS[state.region]?.name || "")}</div><span class="eyebrow">${esc(p.subcategory || catById(p.category_id)?.name || "COLLECTION")}</span><h2>${esc(p.name)}</h2><div class="modal-price-row"><span class="price" id="modal-price">${fmt(v?.price)}</span>${p.badge ? `<span class="modal-badge">✦ ${esc(p.badge)}</span>` : ""}</div><div class="description-wrap">${description}</div><div class="section-divider"></div><div class="eyebrow">CHOISIR UNE VARIANTE</div><div class="variant-grid">${(p.variants || []).map((option, i) => `<button class="variant ${i === state.activeVariant ? "active" : ""}" type="button" data-choice="${i}" aria-pressed="${i === state.activeVariant}">${esc(option.label)}${bestSellerText && normalizeShopText(option.label) === normalizeShopText(bestSellerText) ? '<span class="db-variant-best">★ BEST-SELLER</span>' : ""}<b>${fmt(option.price)}</b></button>`).join("")}</div><div class="eyebrow">QUANTITÉ</div><div class="qty-controls" style="margin-top:12px"><button type="button" data-modal-qty="-1" aria-label="Réduire la quantité">−</button><strong id="modal-quantity">${state.quantity}</strong><button type="button" data-modal-qty="1" aria-label="Augmenter la quantité">+</button><span class="muted" style="font-size:11px">${unavailable ? "Rupture de stock" : p.stock == null ? "Disponible" : `${p.stock} disponible(s)`}</span></div><div class="modal-buy"><button class="btn btn-gold" id="modal-add" type="button" ${unavailable ? "disabled" : ""}>AJOUTER AU PANIER · ${fmt(money(v?.price) * state.quantity)}</button></div><section class="db-product-reviews"><div class="db-product-review-head"><strong>⭐ Avis sur cette pièce (${productReviews.length})</strong><button type="button" class="db-inline-link" data-review-product="${esc(p.id)}">DONNER UN AVIS ↗</button></div>${productReviews.length ? productReviews.slice(0, 3).map(renderReviewCard).join("") : "<small>Aucun avis publié pour le moment.</small>"}</section><small class="modal-fineprint">✦ &nbsp; Le détail fait la différence.</small></div></div>`;
     const video = $("#active-product-video");
     if (video) {
       video.addEventListener("play", () => {
@@ -1771,7 +2335,9 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
     // Ouverture immédiate sur le clic utilisateur, pour éviter les bloqueurs de pop-ups.
     const win = window.open(url, "_blank");
     if (win) {
-      try { win.opener = null; } catch (_) {}
+      try {
+        win.opener = null;
+      } catch (_) {}
     } else {
       // Alternative si l'ouverture d'une nouvelle fenêtre est bloquée.
       window.location.assign(url);
@@ -1835,6 +2401,32 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
     }
   }
   document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-noel-notice-close]")) {
+      closeNoelNotification();
+      return;
+    }
+    if (e.target.closest("[data-noel-discover]")) {
+      closeNoelNotification();
+      if (state.region && state.route !== "home") navigate("home");
+      requestAnimationFrame(() =>
+        $("#db-noel-offer")?.scrollIntoView({
+          behavior: reduceMotion() ? "auto" : "smooth",
+          block: "center",
+        }),
+      );
+      return;
+    }
+    if (e.target.closest("[data-noel-calendar]")) {
+      const calendar = $("#db-noel-calendar");
+      if (calendar) {
+        calendar.open = true;
+        calendar.scrollIntoView({
+          behavior: reduceMotion() ? "auto" : "smooth",
+          block: "nearest",
+        });
+      }
+      return;
+    }
     const door = e.target.closest("[data-noel-door]");
     if (door) {
       const num = Number(door.dataset.noelDoor);
@@ -1842,14 +2434,32 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
       else state.noelOpened.add(num);
       door.classList.toggle("is-open", state.noelOpened.has(num));
       door.setAttribute("aria-pressed", String(state.noelOpened.has(num)));
-      door.textContent = state.noelOpened.has(num) ? (num % 2 === 1 ? "🍫" : "🎁") : String(num);
-      try { localStorage.setItem("db_" + state.region + "_noel_doors", JSON.stringify([...state.noelOpened])); } catch {}
+      door.textContent = state.noelOpened.has(num)
+        ? num % 2 === 1
+          ? "🍫"
+          : "🎁"
+        : String(num);
+      try {
+        localStorage.setItem(
+          "db_" + state.region + "_noel_doors",
+          JSON.stringify([...state.noelOpened]),
+        );
+      } catch {}
       return;
     }
-    if (e.target.closest("[data-review-general]")) { openReviewDialog(); return; }
+    if (e.target.closest("[data-review-general]")) {
+      openReviewDialog();
+      return;
+    }
     const productReviewButton = e.target.closest("[data-review-product]");
-    if (productReviewButton) { openReviewDialog(productById(productReviewButton.dataset.reviewProduct)); return; }
-    if (e.target.closest("[data-close-review]")) { $("#review-dialog")?.close(); return; }
+    if (productReviewButton) {
+      openReviewDialog(productById(productReviewButton.dataset.reviewProduct));
+      return;
+    }
+    if (e.target.closest("[data-close-review]")) {
+      $("#review-dialog")?.close();
+      return;
+    }
     const route = e.target.closest("[data-route]");
     if (route) {
       e.preventDefault();
@@ -1866,13 +2476,25 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
       state.farm = "all";
       state.query = "";
       navigate("shop");
-      requestAnimationFrame(() => $("#shop-results")?.scrollIntoView({behavior:reduceMotion()?"auto":"smooth",block:"start"}));
+      requestAnimationFrame(() =>
+        $("#shop-results")?.scrollIntoView({
+          behavior: reduceMotion() ? "auto" : "smooth",
+          block: "start",
+        }),
+      );
       return;
     }
     const selectSub = e.target.closest("[data-shop-subcat]");
     if (selectSub) {
-      const group = selectSub.dataset.shopParent, sub = selectSub.dataset.shopSubcat;
-      if (!(shopSubById(group,sub) || (sub === "a-classer" && shopGroupById(group)))) return;
+      const group = selectSub.dataset.shopParent,
+        sub = selectSub.dataset.shopSubcat;
+      if (
+        !(
+          shopSubById(group, sub) ||
+          (sub === "a-classer" && shopGroupById(group))
+        )
+      )
+        return;
       state.shopGroup = group;
       state.shopSubcat = sub;
       state.category = "all";
@@ -1880,7 +2502,12 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
       state.query = "";
       render();
       pulse();
-      requestAnimationFrame(() => $("#shop-results")?.scrollIntoView({behavior:reduceMotion()?"auto":"smooth",block:"start"}));
+      requestAnimationFrame(() =>
+        $("#shop-results")?.scrollIntoView({
+          behavior: reduceMotion() ? "auto" : "smooth",
+          block: "start",
+        }),
+      );
       return;
     }
     if (e.target.closest("[data-shop-reset]")) {
@@ -1894,7 +2521,9 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
     const cat = e.target.closest("[data-category]");
     if (cat) {
       const oldCategory = catById(cat.dataset.category);
-      const guessHash = /hash|résine|resine|static|frozen/i.test(oldCategory?.name || cat.dataset.category);
+      const guessHash = /hash|résine|resine|static|frozen/i.test(
+        oldCategory?.name || cat.dataset.category,
+      );
       state.shopGroup = guessHash ? "hash-premium" : "top-shelf";
       state.shopSubcat = "";
       state.category = "all";
@@ -2334,6 +2963,7 @@ La Zkittlez est réputée pour ses arômes gourmands de bonbons fruités, mêlan
         .querySelectorAll(".region-option")
         .forEach((b) => b.classList.remove("selected"));
       gate.dataset.busy = "";
+      maybeShowNoelNotification();
     }
   }
   document.querySelectorAll("[data-select-region]").forEach((btn) =>
